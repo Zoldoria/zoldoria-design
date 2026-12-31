@@ -1,0 +1,41 @@
+{
+  "name": "@zoldoria/design",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Zoldoria ecosystem design system: brand foundations, design tokens, component specifications, patterns, and a runnable visual showcase.",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build-tokens.mjs && node scripts/copy-assets.mjs",
+    "setup": "node scripts/copy-assets.mjs",
+    "test": "node scripts/build-tokens.mjs && node scripts/test-tokens.mjs && node scripts/test-contrast.mjs",
+    "test:a11y": "node scripts/test-a11y.mjs",
+    "shots": "node scripts/screenshot.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.57.0",
+    "style-dictionary": "5.8.1",
+    "@fontsource-variable/bricolage-grotesque": "6.0.2",
+    "@fontsource-variable/hanken-grotesk": "6.0.1",
+    "@fontsource-variable/jetbrains-mono": "6.0.1",
+    "@fontsource-variable/vazirmatn": "6.0.1"
+  },
+  "exports": {
+    "./*": "./*",
+    "./dist/tokens.css": "./dist/tokens.css",
+    "./dist/tailwind.css": "./dist/tailwind.css",
+    "./dist/tokens.json": "./dist/tokens.json"
+  },
+  "files": [
+    "dist",
+    "tokens",
+    "brand",
+    "showcase",
+    "templates"
+  ]
+}

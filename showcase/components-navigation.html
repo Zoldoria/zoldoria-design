@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Navigation and data · Zoldoria Design</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/showcase.css">
+  <link rel="stylesheet" href="assets/pages.css">
+  <script>try{var t=localStorage.getItem('zld-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}</script>
+</head>
+<body class="doc">
+  <header class="doc__top">
+    <a class="doc__brand" href="index.html"><span data-glyph="24"></span>Zoldoria <small>Design</small></a>
+    <button class="z-btn z-btn--quiet z-btn--icon z-btn--sm doc__toggle" data-nav-toggle data-icon="menu" aria-expanded="false" aria-controls="docs-nav" aria-label="Menu"></button>
+    <button class="z-btn z-btn--quiet z-btn--icon z-btn--sm doc__theme" data-theme-toggle></button>
+  </header>
+  <nav class="doc__nav" id="docs-nav" aria-label="Design system sections" data-docs-nav></nav>
+  <main class="doc__main">
+    <div class="doc__content">
+      <section class="sec__head"><h1>Navigation and data</h1><p>Tabs switch views of one subject; breadcrumbs and pagination place the user; cards group; tables compare.</p></section>
+
+      <section class="sec" id="tabs">
+        <div class="sec__head"><h2>Tabs and segmented control</h2><p>Two to five peers, the first selected by default. Tabs scroll horizontally instead of wrapping; segmented controls suit view switches.</p></div>
+        <div class="demo demo--surface">
+          <div class="z-tabs z-tablist" role="tablist" aria-label="Operations">
+            <button class="z-tab" role="tab" id="t-resize" aria-controls="p-resize" aria-selected="true">Resize</button>
+            <button class="z-tab" role="tab" id="t-convert" aria-controls="p-convert" aria-selected="false" tabindex="-1">Convert</button>
+            <button class="z-tab" role="tab" id="t-compress" aria-controls="p-compress" aria-selected="false" tabindex="-1">Compress</button>
+          </div>
+          <div id="p-resize" role="tabpanel" aria-labelledby="t-resize" class="z-text-body-sm z-muted">Fit within 1920 × 1080. Aspect ratio preserved.</div>
+          <div id="p-convert" role="tabpanel" aria-labelledby="t-convert" class="z-text-body-sm z-muted" hidden>WebP at 82% quality. Transparency kept.</div>
+          <div id="p-compress" role="tabpanel" aria-labelledby="t-compress" class="z-text-body-sm z-muted" hidden>Quality 82%, strip metadata on.</div>
+          <div class="z-segmented" role="group" aria-label="View"><button aria-pressed="true" aria-label="Grid view"><span data-icon="grid"></span></button><button aria-pressed="false" aria-label="List view"><span data-icon="list"></span></button></div>
+        </div>
+        <div class="notes"><p><strong>Keyboard.</strong> Arrow keys move between tabs, Home and End jump to the ends, the selected tab is the only tab stop.</p></div>
+      </section>
+
+      <section class="sec" id="cards">
+        <div class="sec__head"><h2>Card</h2><p>Cards group related content on a surface. Not everything needs a card: prefer dividers and whitespace when the grouping is obvious.</p><span class="sec__token">bg.surface · border.default · radius.lg · padding layout.card.padding</span></div>
+        <div class="demo" data-demo="cards"></div>
+      </section>
+
+      <section class="sec" id="table">
+        <div class="sec__head"><h2>Table</h2><p>For comparing many items across the same attributes. Numbers right-align with tabular figures; row hover is the only affordance unless the whole row acts.</p></div>
+        <div class="z-table-wrap"><table class="z-table">
+          <thead><tr><th scope="col">File</th><th scope="col">Dimensions</th><th scope="col" class="num">Original</th><th scope="col" class="num">Result</th><th scope="col" class="num">Saved</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><td class="z-mono">moonlit-valley.png</td><td class="z-num">2400 × 1600</td><td class="num">446 KB</td><td class="num">14 KB</td><td class="num">97%</td><td><span class="z-badge z-badge--success"><span class="z-dot"></span>Ready</span></td></tr>
+            <tr><td class="z-mono">golden-hour.png</td><td class="z-num">2400 × 1600</td><td class="num">423 KB</td><td class="num">15 KB</td><td class="num">96%</td><td><span class="z-badge z-badge--success"><span class="z-dot"></span>Ready</span></td></tr>
+            <tr><td class="z-mono">morning-mist.png</td><td class="z-num">2400 × 1600</td><td class="num">404 KB</td><td class="num">16 KB</td><td class="num">96%</td><td><span class="z-badge z-badge--success"><span class="z-dot"></span>Ready</span></td></tr>
+            <tr><td class="z-mono">poster-master.tiff</td><td class="z-num">4961 × 3508</td><td class="num">48.2 MB</td><td class="num">—</td><td class="num">—</td><td><span class="z-badge z-badge--danger"><span class="z-dot"></span>Unsupported</span></td></tr>
+          </tbody>
+        </table></div>
+        <div class="notes"><p><strong>Responsive.</strong> The table scrolls inside its own container below the layout width rather than squeezing columns. On phones, prefer a stacked list of the same attributes.</p></div>
+      </section>
+
+      <section class="sec" id="nav">
+        <div class="sec__head"><h2>Navigation bar, breadcrumbs, pagination</h2><p>Navigation reads as navigation: the current location is marked with a selected background and <code>aria-current</code>, never by color alone.</p></div>
+        <div class="demo demo--surface z-stack">
+          <nav class="z-navbar" aria-label="Product"><a href="#" aria-current="page">Images</a><a href="#">Presets</a><a href="#">History</a><a href="#">Settings</a></nav>
+          <nav class="z-breadcrumb" aria-label="Breadcrumb"><a href="#">Zoldoria</a><span data-icon="chevron-right"></span><a href="#">Image Tools</a><span data-icon="chevron-right"></span><span aria-current="page">Spring campaign batch</span></nav>
+          <div class="z-inline" style="justify-content:space-between"><span class="z-text-body-sm z-muted">Showing 1–12 of 48 files</span>
+            <nav class="z-pagination" aria-label="Pages"><button disabled aria-label="Previous page"><span data-icon="chevron-left"></span></button><button aria-current="page" aria-label="Page 1">1</button><button aria-label="Page 2">2</button><button aria-label="Page 3">3</button><button>…</button><button aria-label="Page 4">4</button><button aria-label="Next page"><span data-icon="chevron-right"></span></button></nav></div>
+        </div>
+      </section>
+
+      <section class="sec" id="rail">
+        <div class="sec__head"><h2>Navigation rail</h2><p>The canopy rail is the ecosystem's constant: the same deep teal in day and night, with the lantern marking the active destination. Collapses to icons at the lg breakpoint.</p></div>
+        <div class="demo demo--rail"><div class="z-rail" style="width:16rem">
+          <a class="z-rail__brand" href="#"><span data-glyph="24"></span><strong>Zoldoria</strong></a>
+          <span class="z-rail__section">Products</span>
+          <a class="z-rail__item" href="#" aria-current="page"><span data-icon="image"></span>Image Tools</a>
+          <a class="z-rail__item" href="#"><span data-icon="folder"></span>Libraries</a>
+          <span class="z-rail__section">Account</span>
+          <a class="z-rail__item" href="#"><span data-icon="settings"></span>Settings</a>
+        </div></div>
+      </section>
+
+      <section class="sec" id="empty">
+        <div class="sec__head"><h2>Empty state</h2><p>An empty screen is an invitation to act: name what is missing, say what to do, and offer the first step as the primary action.</p></div>
+        <div class="demo demo--surface" data-demo="empty"></div>
+      </section>
+    </div>
+  </main>
+  <script src="assets/showcase.js"></script>
+</body>
+</html>

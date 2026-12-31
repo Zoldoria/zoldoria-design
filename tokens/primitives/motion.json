@@ -1,0 +1,16 @@
+{
+  "$description": "Zoldoria motion primitives. Durations cover feedback only; nothing in the system animates for decoration.",
+  "duration": {
+    "$type": "duration",
+    "instant": {"$value": "75ms", "$description": "Color and opacity changes on hover/press."},
+    "fast": {"$value": "150ms", "$description": "Tooltips, small reveals, control state transitions."},
+    "base": {"$value": "250ms", "$description": "Expand/collapse, menus, dialogs entering."},
+    "slow": {"$value": "400ms", "$description": "Drawers, page-level transitions, large layout shifts."}
+  },
+  "ease": {
+    "$type": "cubicBezier",
+    "standard": {"$value": [0.2, 0, 0, 1], "$description": "Default for elements that enter and stay: quick start, soft landing."},
+    "exit": {"$value": [0.4, 0, 1, 1], "$description": "Elements leaving the screen: accelerate away."},
+    "emphasized": {"$value": [0.2, 0, 0, 1], "$description": "Large moving surfaces; paired with the slow duration."}
+  }
+}

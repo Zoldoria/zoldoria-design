@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patterns · Zoldoria Design</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/showcase.css">
+  <link rel="stylesheet" href="assets/pages.css">
+  <script>try{var t=localStorage.getItem('zld-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}</script>
+</head>
+<body class="doc">
+  <header class="doc__top">
+    <a class="doc__brand" href="index.html"><span data-glyph="24"></span>Zoldoria <small>Design</small></a>
+    <button class="z-btn z-btn--quiet z-btn--icon z-btn--sm doc__toggle" data-nav-toggle data-icon="menu" aria-expanded="false" aria-controls="docs-nav" aria-label="Menu"></button>
+    <button class="z-btn z-btn--quiet z-btn--icon z-btn--sm doc__theme" data-theme-toggle></button>
+  </header>
+  <nav class="doc__nav" id="docs-nav" aria-label="Design system sections" data-docs-nav></nav>
+  <main class="doc__main">
+    <div class="doc__content">
+      <section class="sec__head"><h1>Patterns</h1><p>Reusable answers to recurring situations: how a product is framed, how forms behave, how feedback reaches people, and how a batch of work flows from selection to download.</p></section>
+
+      <section class="sec" id="shells">
+        <div class="sec__head"><h2>Application shell archetypes</h2><p>Every Zoldoria product is framed by one of three shells. They share the brand mark, the theme switch, the typography and the rail color, and nothing forces a product to use a navigation model that does not fit.</p></div>
+        <div class="z-grid">
+          <div class="span-4"><div class="mini-shell" aria-hidden="true"><div class="mini-shell__rail"><span data-glyph="14" style="display:grid;place-items:center"></span><span aria-current></span><span></span><span></span></div><div class="mini-shell__body"><div class="mini-shell__bar"><i style="width:4rem"></i><i style="width:2rem;margin-left:auto"></i></div><div class="mini-shell__content"><i></i><i></i></div></div></div>
+            <h3 class="z-text-title" style="margin-top:var(--zld-space-12)">Ecosystem shell</h3><p class="z-text-body-sm z-muted">Rail with the product switcher, top bar with the account. For products that live inside a signed-in workspace with several destinations.</p></div>
+          <div class="span-4"><div class="mini-shell mini-shell--top" aria-hidden="true"><div class="mini-shell__body"><div class="mini-shell__bar"><i style="width:4rem"></i><i style="width:3rem;margin-left:auto"></i><i style="width:1.5rem"></i></div><div class="mini-shell__content" style="grid-template-columns:2fr 1fr"><i></i><i></i></div></div></div>
+            <h3 class="z-text-title" style="margin-top:var(--zld-space-12)">Focused tool shell</h3><p class="z-text-body-sm z-muted">A single top bar and a working area that leads. The Image Tools default: the task is the interface and there is nowhere else to go.</p></div>
+          <div class="span-4"><div class="mini-shell" aria-hidden="true" style="grid-template-columns:1fr 8rem"><div class="mini-shell__body"><div class="mini-shell__bar"><i style="width:4rem"></i><i style="width:2rem;margin-left:auto"></i></div><div class="mini-shell__content" style="grid-template-columns:1fr 3fr"><i></i><i></i></div></div></div>
+            <h3 class="z-text-title" style="margin-top:var(--zld-space-12)">Documentation shell</h3><p class="z-text-body-sm z-muted">Top navigation with a local table of contents. For help centers and guides; this showcase uses it.</p></div>
+        </div>
+        <div class="z-table-wrap"><table class="type-table">
+          <thead><tr><th>Element</th><th>Shared across products</th><th>Product may customize</th></tr></thead>
+          <tbody>
+            <tr><td>Brand mark and wordmark</td><td>Glyph, lockup, clear space, rail color</td><td>Product name appended in the lockup</td></tr>
+            <tr><td>Theme switch</td><td>Position at the end of the top bar, persisted, honors system preference</td><td>Default theme per product</td></tr>
+            <tr><td>Navigation rail</td><td>Widths, item anatomy, lantern marker, collapse behavior</td><td>Items, sections, order; whether a rail exists at all</td></tr>
+            <tr><td>Account controls</td><td>Avatar, menu anatomy, sign-in wording</td><td>Whether accounts exist; anonymous products show a status instead</td></tr>
+            <tr><td>Working area</td><td>Page gutters, section rhythm, max widths</td><td>Everything: layout, density, panels</td></tr>
+            <tr><td>Footer</td><td>Privacy line, version, links</td><td>Presence and links</td></tr>
+          </tbody>
+        </table></div>
+        <a class="z-text-body-sm" href="shell.html">Open the interactive ecosystem shell</a>
+      </section>
+
+      <section class="sec" id="batch">
+        <div class="sec__head"><h2>Batch workflow</h2><p>The core flow of Image Tools and any future product that accepts several items and produces several results.</p></div>
+        <div class="pattern">
+          <ol class="z-inline" style="list-style:none;margin:0;padding:0;gap:.5rem 1.25rem">
+            <li class="z-inline" style="gap:.5rem"><span class="z-badge z-badge--solid">1</span><span class="z-text-body-sm"><strong>Select</strong> files</span></li>
+            <li class="z-inline" style="gap:.5rem"><span class="z-badge z-badge--solid">2</span><span class="z-text-body-sm"><strong>Review</strong> the list</span></li>
+            <li class="z-inline" style="gap:.5rem"><span class="z-badge z-badge--solid">3</span><span class="z-text-body-sm"><strong>Choose</strong> an operation</span></li>
+            <li class="z-inline" style="gap:.5rem"><span class="z-badge z-badge--accent">4</span><span class="z-text-body-sm"><strong>Compare</strong> before and after</span></li>
+            <li class="z-inline" style="gap:.5rem"><span class="z-badge z-badge--neutral">5</span><span class="z-text-body-sm"><strong>Download</strong> one or all</span></li>
+          </ol>
+          <div class="z-table-wrap"><table class="type-table"><tbody>
+            <tr><td>Select</td><td>The drop zone is visible before any file exists and remains reachable after files are added. Dropped files that are not images stay in the list as error rows instead of disappearing.</td></tr>
+            <tr><td>Review</td><td>Each row shows name, dimensions and size. Remove and clear are always available; selection is for the preview, not a prerequisite for processing.</td></tr>
+            <tr><td>Choose</td><td>Operations are tabs, settings live in a panel that becomes sticky on wide screens and stacks below the list on narrow ones. The primary button names the operation: "Apply resize", not "Submit".</td></tr>
+            <tr><td>Compare</td><td>The first result opens automatically. The comparison shows both sizes and the saving as a percentage so the outcome is understood without reading pixels.</td></tr>
+            <tr><td>Download</td><td>Per-row download for one file, "Download all (.zip)" for the batch. A toast confirms and repeats the count. Processing happens on the device and the interface says so at the moment of trust.</td></tr>
+          </tbody></table></div>
+        </div>
+      </section>
+
+      <section class="sec" id="forms">
+        <div class="sec__head"><h2>Form patterns</h2></div>
+        <div class="z-table-wrap"><table class="type-table">
+          <thead><tr><th>Situation</th><th>Pattern</th></tr></thead>
+          <tbody>
+            <tr><td>Settings that apply immediately</td><td>Switches and segmented controls; no save button; a quiet toast or inline change confirms.</td></tr>
+            <tr><td>Settings that need a commit</td><td>Primary button names the result; the button shows loading and disables itself; the page keeps its scroll position.</td></tr>
+            <tr><td>Long forms</td><td>Group with headings, keep hints next to their fields, validate on blur, summarize errors on submit and focus the first invalid field.</td></tr>
+            <tr><td>Numeric with a range</td><td>Slider plus number input, both bound to the same value; show the unit in the input's trailing slot.</td></tr>
+            <tr><td>Privacy-relevant choices</td><td>Explain the consequence in the hint ("Files never leave this device") rather than in a separate notice.</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="sec" id="responsive">
+        <div class="sec__head"><h2>Responsive navigation</h2><p>Navigation changes shape, never meaning.</p></div>
+        <div class="z-table-wrap"><table class="type-table"><tbody>
+          <tr><td>Phone</td><td>Rail becomes a full-height drawer from the start edge, opened by the menu button; the drawer is a dialog with a scrim and focus trap. Primary actions sit at the bottom of the working area within thumb reach.</td></tr>
+            <tr><td>Tablet</td><td>Top bar keeps the product name and theme switch; tabs scroll horizontally; paired columns for forms.</td></tr>
+            <tr><td>Laptop and up</td><td>Collapsible rail (icons at lg, expanded at xl); settings panels sticky; tables gain columns.</td></tr>
+            <tr><td>Right-to-left</td><td>The rail and drawers mirror to the inline-start edge; all spacing uses logical properties; icons that imply direction are mirrored, icons that imply time or order are not.</td></tr>
+          </tbody></table></div>
+      </section>
+
+      <section class="sec" id="theming">
+        <div class="sec__head"><h2>Theming</h2><p>Themes are a single attribute on the root element. Products never branch on the theme in component code; semantic tokens carry the differences.</p><span class="sec__token">html[data-theme="light" | "dark"]</span></div>
+        <div class="pattern"><pre>&lt;html data-theme="dark"&gt;
+  &lt;script&gt; /* before first paint: stored choice, else system preference */ &lt;/script&gt;
+
+:root                    { color-scheme: light; --zld-color-bg-canvas: #f3f6f6; ... }
+[data-theme="dark"]      { color-scheme: dark;  --zld-color-bg-canvas: #0b1418; ... }</pre></div>
+        <div class="notes"><p><strong>Rules.</strong> Set <code>data-theme</code> before first paint to avoid a flash. Store the choice locally; default to the system preference. Set <code>color-scheme</code> so native controls, scrollbars and form fields follow. A product-specific theme is a new semantic mapping file in <code>tokens/semantic/</code>, never a new set of components.</p></div>
+      </section>
+    </div>
+  </main>
+  <script src="assets/showcase.js"></script>
+</body>
+</html>

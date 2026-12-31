@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image Tools demo · Zoldoria Design</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/showcase.css">
+  <link rel="stylesheet" href="assets/pages.css">
+  <script>try{var t=localStorage.getItem('zld-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}</script>
+</head>
+<body class="doc">
+  <header class="doc__top">
+    <a class="doc__brand" href="index.html"><span data-glyph="24"></span>Zoldoria <small>Design</small></a>
+    <button class="z-btn z-btn--quiet z-btn--icon z-btn--sm doc__toggle" data-nav-toggle data-icon="menu" aria-expanded="false" aria-controls="docs-nav" aria-label="Menu"></button>
+    <button class="z-btn z-btn--quiet z-btn--icon z-btn--sm doc__theme" data-theme-toggle></button>
+  </header>
+  <nav class="doc__nav" id="docs-nav" aria-label="Design system sections" data-docs-nav></nav>
+  <main class="doc__main">
+    <div class="doc__content">
+      <section class="sec">
+        <div class="sec__head">
+          <h1>Zoldoria Image Tools</h1>
+          <p>An illustrative product interface built from the design system. Drop your own images or load the samples, choose an operation, compare the result, and download. Processing happens in this browser tab; nothing is uploaded.</p>
+        </div>
+        <div class="demo demo--surface" style="padding:0;gap:0;overflow:hidden">
+        <div class="z-topbar" style="border-radius:0;border-top:0">
+          <a class="doc__brand" href="shell.html" style="font-size:var(--zld-text-body-sm-font-size)"><span data-glyph="20"></span>Zoldoria Image Tools</a>
+          <span class="z-badge z-badge--neutral z-topbar__optional" style="margin-inline-start:.25rem">Beta</span>
+          <span style="flex:1"></span>
+          <span class="z-inline z-stack--compact" style="gap:.375rem"><span class="z-dot z-dot--success"></span><span class="z-text-caption z-topbar__optional" style="color:var(--zld-color-text-muted)">On-device processing</span></span>
+          <button class="z-btn z-btn--quiet z-btn--icon z-btn--sm" aria-label="Help" data-tooltip="#it-tip-help" data-icon="help"></button>
+          <span class="z-tooltip" id="it-tip-help" role="tooltip">Shortcuts and limits</span>
+          <span class="z-avatar" aria-label="Signed in as Sara">SA</span>
+        </div>
+        <div class="it" style="padding:var(--zld-space-16)">
+          <div class="it__work">
+            <label class="z-dropzone" data-it-dropzone>
+              <input type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/gif,image/svg+xml" multiple aria-label="Add images">
+              <span class="z-dropzone__icon" data-icon="upload"></span>
+              <span class="z-text-title">Drop images here, or browse</span>
+              <span class="z-text-body-sm z-muted">JPG, PNG, WebP, AVIF, GIF and SVG · up to 25 MB each · files never leave this device</span>
+            </label>
+            <div class="z-empty" data-it-empty hidden>
+              <div class="z-empty__icon" data-icon="image"></div>
+              <h3 class="z-text-title">No images yet</h3>
+              <p>Start with the sample set to see the whole flow: select, review, operate, compare, download.</p>
+              <div class="z-inline"><button class="z-btn z-btn--primary" data-it-samples>Use sample images</button><button class="z-btn z-btn--quiet" data-it-clear>Clear</button></div>
+            </div>
+            <div class="it__list" data-it-list hidden aria-label="Selected files"></div>
+          </div>
+          <aside class="it__panel it__settings z-card z-card--flat" aria-label="Operation settings">
+            <div class="z-tabs z-tablist" role="tablist" aria-label="Operation" it-tabs id="it-tabs">
+              <button class="z-tab" role="tab" id="tab-resize" aria-controls="panel-resize" aria-selected="true" data-tab="resize">Resize</button>
+              <button class="z-tab" role="tab" id="tab-convert" aria-controls="panel-convert" aria-selected="false" tabindex="-1" data-tab="convert">Convert</button>
+              <button class="z-tab" role="tab" id="tab-compress" aria-controls="panel-compress" aria-selected="false" tabindex="-1" data-tab="compress">Compress</button>
+            </div>
+            <div id="panel-resize" role="tabpanel" aria-labelledby="tab-resize" class="z-stack">
+              <div class="z-field"><label class="z-field__label" for="it-preset">Preset</label><span class="z-select-wrap"><select class="z-select" id="it-preset" data-it-preset><option value="1920x1080">Full HD · 1920 × 1080</option><option value="1280x720">HD · 1280 × 720</option><option value="320x320">Thumbnail · 320 × 320</option><option value="">Custom</option></select></span></div>
+              <div class="z-inline" style="gap:.5rem">
+                <div class="z-field" style="flex:1"><label class="z-field__label" for="it-width">Width (px)</label><input class="z-input" id="it-width" name="it-width" type="number" inputmode="numeric" value="1920" min="1"></div>
+                <div class="z-field" style="flex:1"><label class="z-field__label" for="it-height">Height (px)</label><input class="z-input" id="it-height" name="it-height" type="number" inputmode="numeric" placeholder="Auto"></div>
+              </div>
+              <fieldset class="z-inline" style="border:0;padding:0;margin:0;gap:1rem"><legend class="z-visually-hidden">Fit mode</legend><label class="z-choice"><input type="radio" name="it-fit" value="fit" checked>Fit</label><label class="z-choice"><input type="radio" name="it-fit" value="fill">Fill</label></fieldset>
+              <p class="z-field__hint">Aspect ratio is preserved and small images are never upscaled.</p>
+            </div>
+            <div id="panel-convert" role="tabpanel" aria-labelledby="tab-convert" class="z-stack" hidden>
+              <div class="z-field"><span class="z-field__label" id="it-format-label">Output format</span>
+                <div class="z-inline" style="gap:.75rem" role="radiogroup" aria-labelledby="it-format-label"><label class="z-choice"><input type="radio" name="it-format" value="image/webp" checked>WebP</label><label class="z-choice"><input type="radio" name="it-format" value="image/jpeg">JPEG</label><label class="z-choice"><input type="radio" name="it-format" value="image/png">PNG</label></div>
+              </div>
+              <p class="z-field__hint">Transparency is kept in WebP and PNG. JPEG exports get a white background.</p>
+            </div>
+            <div id="panel-compress" role="tabpanel" aria-labelledby="tab-compress" class="z-stack" hidden>
+              <div class="z-field"><label class="z-field__label" for="it-quality">Quality</label><div class="z-slider"><input type="range" id="it-quality" name="it-quality" min="10" max="100" value="82" data-it-quality aria-describedby="it-quality-out"><span class="z-slider__value" id="it-quality-out" data-it-quality-out>82%</span></div><span class="z-field__hint">82% is the recommended balance for photographs.</span></div>
+            </div>
+            <div class="z-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Batch progress"><div class="z-progress__track"><div class="z-progress__fill" data-it-progress style="width:0"></div></div></div>
+            <button class="z-btn z-btn--primary z-btn--lg" data-it-apply><span class="label">Apply resize</span></button>
+          </aside>
+        </div>
+        </div>
+        <div class="it__bar" style="border-radius:var(--zld-radius-md);margin:0 var(--zld-space-16) var(--zld-space-16)">
+          <span class="z-text-body-sm z-muted" data-it-count>No files</span>
+          <div class="z-inline"><button class="z-btn z-btn--quiet" data-it-clear>Clear all</button><button class="z-btn z-btn--secondary" data-it-zip disabled>Download all (.zip)</button></div>
+        </div>
+        <div class="z-stack" data-it-preview hidden></div>
+        <p class="z-text-caption">This demonstration runs a real canvas pipeline so the states are genuine: empty, ready, processing, done, error, and the before/after comparison. It is not the production implementation.</p>
+      </section>
+    </div>
+  </main>
+  <script src="assets/showcase.js"></script>
+  <script src="assets/image-tools.js"></script>
+</body>
+</html>

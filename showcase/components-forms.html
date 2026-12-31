@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forms · Zoldoria Design</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/showcase.css">
+  <link rel="stylesheet" href="assets/pages.css">
+  <script>try{var t=localStorage.getItem('zld-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}</script>
+</head>
+<body class="doc">
+  <header class="doc__top">
+    <a class="doc__brand" href="index.html"><span data-glyph="24"></span>Zoldoria <small>Design</small></a>
+    <button class="z-btn z-btn--quiet z-btn--icon z-btn--sm doc__toggle" data-nav-toggle data-icon="menu" aria-expanded="false" aria-controls="docs-nav" aria-label="Menu"></button>
+    <button class="z-btn z-btn--quiet z-btn--icon z-btn--sm doc__theme" data-theme-toggle></button>
+  </header>
+  <nav class="doc__nav" id="docs-nav" aria-label="Design system sections" data-docs-nav></nav>
+  <main class="doc__main">
+    <div class="doc__content">
+      <section class="sec__head"><h1>Forms</h1><p>Fields share the control height and radius of buttons so they align in toolbars. Labels sit above, hints and errors below, and errors are announced.</p></section>
+
+      <section class="sec" id="fields">
+        <div class="sec__head"><h2>Text input, textarea, select</h2><p>Border <code>strong</code> keeps 3:1 against the surface. Focus draws a 2px ring in the focus color. Invalid fields keep their red border on focus so the error is not masked.</p><span class="sec__token">height control.height.md · padding control.padding.{x,y} · border border.strong · placeholder text.subtle</span></div>
+        <div class="demo demo--surface" data-demo="inputs"></div>
+        <div class="z-table-wrap"><table class="type-table">
+          <thead><tr><th>Part</th><th>Token</th><th>Behavior</th></tr></thead>
+          <tbody>
+            <tr><td>Label</td><td><code>text.label</code>, text.default</td><td>Always visible; never replace with a placeholder. Required fields show a marked <code>required</code> attribute and a visible marker.</td></tr>
+            <tr><td>Hint</td><td><code>text.caption</code>, text.muted</td><td>One line, placed before the user types, linked with <code>aria-describedby</code>.</td></tr>
+            <tr><td>Error</td><td><code>feedback.danger.text</code>, icon</td><td>Explains what happened and how to fix it; <code>aria-invalid</code> on the field, message in <code>aria-describedby</code>, summary announced with <code>role="alert"</code>.</td></tr>
+            <tr><td>Disabled</td><td><code>bg.sunken</code>, text.disabled</td><td>Explain why nearby when the reason is not obvious.</td></tr>
+            <tr><td>Select</td><td>native select, custom chevron</td><td>Keyboard and screen-reader behavior stays native; only the chrome is styled.</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="sec" id="choice">
+        <div class="sec__head"><h2>Checkbox, radio, switch</h2><p>Checkboxes are independent, radios are a set of two to five options, switches are immediate on/off effects that take effect without a save.</p><span class="sec__token">box 18px · border 1.5px border.strong · checked action.primary.bg · switch 40 × 24</span></div>
+        <div class="demo demo--surface">
+          <div class="z-inline" style="gap:1.5rem">
+            <label class="z-choice"><input type="checkbox" checked>Keep metadata</label>
+            <label class="z-choice"><input type="checkbox">Strip location data</label>
+            <label class="z-choice"><input type="checkbox" indeterminate>Indeterminate</label>
+            <label class="z-choice"><input type="checkbox" disabled>Disabled</label>
+          </div>
+          <div class="z-inline" style="gap:1.5rem">
+            <label class="z-choice"><input type="radio" name="fit-demo" checked>Fit</label>
+            <label class="z-choice"><input type="radio" name="fit-demo">Fill</label>
+            <label class="z-choice"><input type="radio" name="fit-demo" disabled>Stretch</label>
+          </div>
+          <div class="z-inline" style="gap:1.5rem">
+            <label class="z-switch"><input type="checkbox" checked><span class="z-switch__track"></span>Overwrite existing files</label>
+            <label class="z-switch"><input type="checkbox"><span class="z-switch__track"></span>Email me a copy</label>
+            <label class="z-switch"><input type="checkbox" disabled><span class="z-switch__track"></span>Disabled</label>
+          </div>
+        </div>
+        <div class="notes"><p><strong>Rules.</strong> The whole label is the click target and the hit area is at least 44px high. The visible box may be smaller than the target. Switch labels describe the effect when on ("Overwrite existing files"), never "Enable setting".</p></div>
+      </section>
+
+      <section class="sec" id="slider">
+        <div class="sec__head"><h2>Slider</h2><p>For a single continuous value the user will scrub, like quality or zoom. Always show the current value and pair it with a number input when precision matters.</p></div>
+        <div class="demo demo--surface" style="max-width:28rem">
+          <div class="z-slider"><input type="range" min="1" max="100" value="82" aria-label="Quality"><span class="z-slider__value" aria-hidden="true"></span></div>
+          <div class="z-slider"><input type="range" min="0" max="100" value="35" aria-label="Zoom" disabled><span class="z-slider__value" aria-hidden="true"></span></div>
+        </div>
+        <div class="notes"><p><strong>Anatomy.</strong> 4px track in <code>bg.active</code>, filled portion in lantern gold, 20px thumb with a strong border so it stays visible on both themes. Arrow keys step by 1, Page Up and Down by 10, Home and End jump.</p></div>
+      </section>
+
+      <section class="sec" id="validation">
+        <div class="sec__head"><h2>Validation pattern</h2><p>Validate on blur and on submit, never while typing. Summaries list every problem; the first invalid field receives focus.</p></div>
+        <div class="demo demo--surface" style="max-width:28rem">
+          <div class="z-alert z-alert--danger" role="alert"><span data-icon="error"></span><div class="z-alert__body"><p class="z-alert__title">2 changes needed</p><p>Check the email address and the output width.</p></div></div>
+          <div class="z-field"><label class="z-field__label" for="v-width">Width (px)</label><input class="z-input" id="v-width" type="number" value="0" aria-invalid="true" aria-describedby="v-width-error"><span class="z-field__error" id="v-width-error"><span data-icon="error"></span><span>Enter a width between 16 and 8192.</span></span></div>
+          <div class="z-inline"><button class="z-btn z-btn--primary">Apply settings</button><button class="z-btn z-btn--quiet">Reset</button></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="assets/showcase.js"></script>
+</body>
+</html>

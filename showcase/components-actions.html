@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Actions and status · Zoldoria Design</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/showcase.css">
+  <link rel="stylesheet" href="assets/pages.css">
+  <script>try{var t=localStorage.getItem('zld-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}</script>
+</head>
+<body class="doc">
+  <header class="doc__top">
+    <a class="doc__brand" href="index.html"><span data-glyph="24"></span>Zoldoria <small>Design</small></a>
+    <button class="z-btn z-btn--quiet z-btn--icon z-btn--sm doc__toggle" data-nav-toggle data-icon="menu" aria-expanded="false" aria-controls="docs-nav" aria-label="Menu"></button>
+    <button class="z-btn z-btn--quiet z-btn--icon z-btn--sm doc__theme" data-theme-toggle></button>
+  </header>
+  <nav class="doc__nav" id="docs-nav" aria-label="Design system sections" data-docs-nav></nav>
+  <main class="doc__main">
+    <div class="doc__content">
+      <section class="sec__head"><h1>Actions and status</h1><p>Buttons carry the lantern; badges and dots report state in words as well as color.</p></section>
+
+      <section class="sec" id="button">
+        <div class="sec__head"><h2>Button</h2><p>One primary action per view. Secondary for alternatives, quiet for low-emphasis actions inside a surface, danger only for irreversible ones.</p><span class="sec__token">height control.height.{sm,md,lg} · radius control.radius · label text.label · gap control.gap</span></div>
+        <div class="demo demo--surface" data-demo="buttons"></div>
+        <div class="z-table-wrap"><table class="type-table">
+          <thead><tr><th>Variant</th><th>Fill / text</th><th>Hover</th><th>Use</th></tr></thead>
+          <tbody>
+            <tr><td><code>primary</code></td><td><code>action.primary.bg</code> / <code>.text</code></td><td><code>.hover</code>, glow strengthens at night</td><td>The single next step</td></tr>
+            <tr><td><code>secondary</code></td><td>surface / text.default, border strong</td><td>bg.hover</td><td>Alternatives and cancellations</td></tr>
+            <tr><td><code>quiet</code></td><td>transparent / text.default</td><td>bg.hover</td><td>Actions inside cards, toolbars, rows</td></tr>
+            <tr><td><code>danger</code></td><td><code>action.danger.bg</code> / inverse</td><td><code>.hover</code></td><td>Delete, remove, discard. Confirm when irreversible</td></tr>
+          </tbody>
+        </table></div>
+        <div class="notes"><p><strong>States.</strong> Rest, hover, active (pressed), focus-visible (2px ring, 2px offset), disabled (muted fill, no glow, <code>cursor: not-allowed</code>, skipped by keyboard), loading (spinner replaces the label, <code>aria-busy</code>, button disabled to prevent double submission). Icon-only buttons carry an <code>aria-label</code> and stay square at the control height.</p></div>
+      </section>
+
+      <section class="sec" id="badge">
+        <div class="sec__head"><h2>Badge and status dot</h2><p>Badges label a state in a word; dots are the compact form for lists and avatars. Both always pair color with text or position so color is never the only signal.</p><span class="sec__token">height 24 · radius full · text.caption · feedback.* and accent.*</span></div>
+        <div class="demo demo--surface" data-demo="badges"></div>
+        <div class="z-table-wrap"><table class="type-table"><tbody>
+          <tr><td><code>badge--neutral</code></td><td>Draft, off, inactive</td><td><code>badge--success</code></td><td>Ready, saved, online</td></tr>
+          <tr><td><code>badge--accent</code></td><td>Plans, highlights</td><td><code>badge--warning</code></td><td>Processing, degraded, pending</td></tr>
+          <tr><td><code>badge--info</code></td><td>Formats, types, categories</td><td><code>badge--danger</code></td><td>Failed, offline, blocked</td></tr>
+          <tr><td><code>badge--solid</code></td><td>New, unread; use sparingly</td><td><code>dot--*</code></td><td>8px; same tones as badges</td></tr>
+        </tbody></table></div>
+      </section>
+    </div>
+  </main>
+  <script src="assets/showcase.js"></script>
+</body>
+</html>

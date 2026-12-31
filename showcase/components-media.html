@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Files and media · Zoldoria Design</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/showcase.css">
+  <link rel="stylesheet" href="assets/pages.css">
+  <script>try{var t=localStorage.getItem('zld-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}</script>
+</head>
+<body class="doc">
+  <header class="doc__top">
+    <a class="doc__brand" href="index.html"><span data-glyph="24"></span>Zoldoria <small>Design</small></a>
+    <button class="z-btn z-btn--quiet z-btn--icon z-btn--sm doc__toggle" data-nav-toggle data-icon="menu" aria-expanded="false" aria-controls="docs-nav" aria-label="Menu"></button>
+    <button class="z-btn z-btn--quiet z-btn--icon z-btn--sm doc__theme" data-theme-toggle></button>
+  </header>
+  <nav class="doc__nav" id="docs-nav" aria-label="Design system sections" data-docs-nav></nav>
+  <main class="doc__main">
+    <div class="doc__content">
+      <section class="sec__head"><h1>Files and media</h1><p>The parts Image Tools is built from: a drop zone that teaches, rows that report, and a comparison that proves the result.</p></section>
+
+      <section class="sec" id="dropzone">
+        <div class="sec__head"><h2>File upload and drop zone</h2><p>The zone is the file input's label, so clicking anywhere opens the picker and keyboard focus lands on the input. Drag-over tints the zone. Accept, limits and the privacy promise are stated in the zone itself.</p><span class="sec__token">border 1.5px dashed border.strong · radius.lg · drag-over bg.selected</span></div>
+        <div class="demo demo--surface">
+          <label class="z-dropzone" ondragover="this.setAttribute('data-over','')" ondragleave="this.removeAttribute('data-over')" ondrop="this.removeAttribute('data-over')">
+            <input type="file" multiple accept="image/*" aria-label="Add images" onchange="document.getElementById('dz-name').textContent = this.files.length ? this.files.length + ' file(s) selected: ' + this.files[0].name : 'No files selected yet'">
+            <span class="z-dropzone__icon" data-icon="upload"></span>
+            <span class="z-text-title">Drop images here, or browse</span>
+            <span class="z-text-body-sm z-muted">JPG, PNG, WebP, AVIF, GIF and SVG · up to 25 MB each · files never leave this device</span>
+          </label>
+          <p class="z-text-caption" id="dz-name" role="status">No files selected yet</p>
+        </div>
+      </section>
+
+      <section class="sec" id="files">
+        <div class="sec__head"><h2>File row</h2><p>Thumbnail, name in monospace, dimensions and sizes in tabular figures, status badge, then actions. Each row reports before and after so the outcome is visible without opening a preview.</p></div>
+        <div class="demo demo--surface z-stack" style="gap:.5rem">
+          <div class="z-file"><span class="z-file__thumb" style="display:grid;place-items:center;background:var(--zld-color-bg-selected)" data-icon="image"></span><div class="z-stack" style="gap:2px"><span class="z-file__name">moonlit-valley.png</span><span class="z-file__meta">2400 × 1600 px · 446 KB → 1920 × 1280 px · 14 KB</span></div><span class="z-inline" style="gap:.5rem"><span class="z-badge z-badge--success"><span data-icon="check" style="display:inline-flex"></span>Ready</span><button class="z-btn z-btn--quiet z-btn--sm z-btn--icon" aria-label="Download moonlit-valley.png" data-icon="download"></button><button class="z-btn z-btn--quiet z-btn--sm z-btn--icon" aria-label="Remove moonlit-valley.png" data-icon="trash"></button></span></div>
+          <div class="z-file"><span class="z-file__thumb" style="display:grid;place-items:center;background:var(--zld-color-bg-selected)" data-icon="image"></span><div class="z-stack" style="gap:2px"><span class="z-file__name">poster-master.tiff</span><span class="z-file__meta" style="color:var(--zld-color-feedback-danger-text)">TIFF is not supported. Convert it to PNG or JPEG and try again.</span></div><button class="z-btn z-btn--quiet z-btn--sm z-btn--icon" aria-label="Remove poster-master.tiff" data-icon="trash"></button></div>
+          <div class="z-file"><span class="z-file__thumb" style="display:grid;place-items:center;background:var(--zld-color-bg-sunken)" data-icon="image"></span><div class="z-stack" style="gap:2px"><span class="z-file__name">golden-hour.png</span><span class="z-file__meta">2400 × 1600 px · 423 KB</span></div><span class="z-badge z-badge--warning"><span class="z-spinner" style="width:.75rem;height:.75rem;border-width:1.5px"></span>Processing</span></div>
+        </div>
+      </section>
+
+      <section class="sec" id="preview">
+        <div class="sec__head"><h2>Image preview and comparison</h2><p>Images sit on a subtle checker so transparency is visible. The compare handle is a slider: drag with a pointer or arrow keys, with the original on the start side and the result on the end side.</p></div>
+        <div class="demo compare-demo">
+          <div class="z-compare z-preview" style="--_x:55%" id="cmp"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='500'%3E%3Crect width='800' height='500' fill='%232d5263'/%3E%3Ccircle cx='560' cy='150' r='70' fill='%23ecf3c1'/%3E%3Cellipse cx='250' cy='380' rx='120' ry='90' fill='%23487545'/%3E%3Crect x='235' y='400' width='30' height='100' fill='%23563f26'/%3E%3Cpath d='M12 430c6 0 10 5 10 11v59H2v-59c0-6 4-11 10-11z' fill='%23e0b13a'/%3E%3C/svg%3E" alt="Original sample"><div class="z-compare__after"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='500'%3E%3Crect width='800' height='500' fill='%232d5263'/%3E%3Ccircle cx='560' cy='150' r='70' fill='%23e9c45c'/%3E%3Cellipse cx='250' cy='380' rx='120' ry='90' fill='%237ba350'/%3E%3Crect x='235' y='400' width='30' height='100' fill='%2385623a'/%3E%3Cpath d='M12 430c6 0 10 5 10 11v59H2v-59c0-6 4-11 10-11z' fill='%23fdf8e7'/%3E%3C/svg%3E" alt="Processed sample"></div><div class="z-compare__handle" role="slider" tabindex="0" aria-label="Compare original and result" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55"></div><span class="z-compare__tag">Original</span><span class="z-compare__tag z-compare__tag--after">Result</span></div>
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem" class="z-text-body-sm"><span class="z-muted">Original <strong class="z-num">446 KB</strong></span><span class="z-muted">Result <strong class="z-num">14 KB</strong> · WebP</span><span class="z-badge z-badge--success">97% smaller</span></div>
+        </div>
+        <div class="notes"><p><strong>Processing canvas.</strong> Previews render at the output size on a checker of <code>media.canvas</code> and <code>media.canvas.alt</code>. Never stretch a preview to fill: show the true aspect so cropping decisions are honest.</p></div>
+      </section>
+    </div>
+  </main>
+  <script src="assets/showcase.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const cmp = document.getElementById('cmp'); const handle = cmp.querySelector('.z-compare__handle');
+      const move = (x) => { const r = cmp.getBoundingClientRect(); const p = Math.min(100, Math.max(0, (x - r.left) / r.width * 100)); cmp.style.setProperty('--_x', p + '%'); handle.setAttribute('aria-valuenow', Math.round(p)); };
+      cmp.addEventListener('pointerdown', (e) => cmp.setPointerCapture(e.pointerId));
+      cmp.addEventListener('pointermove', (e) => e.buttons && move(e.clientX));
+      handle.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { const r = cmp.getBoundingClientRect(); move(r.left + r.width * (Number(handle.getAttribute('aria-valuenow')) + (e.key === 'ArrowRight' ? 5 : -5)) / 100); e.preventDefault(); } });
+    });
+  </script>
+</body>
+</html>

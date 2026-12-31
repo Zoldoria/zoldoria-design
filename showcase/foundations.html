@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Foundations · Zoldoria Design</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/showcase.css">
+  <link rel="stylesheet" href="assets/pages.css">
+  <script>try{var t=localStorage.getItem('zld-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}</script>
+</head>
+<body class="doc">
+  <header class="doc__top">
+    <a class="doc__brand" href="index.html"><span data-glyph="24"></span>Zoldoria <small>Design</small></a>
+    <button class="z-btn z-btn--quiet z-btn--icon z-btn--sm doc__toggle" data-nav-toggle data-icon="menu" aria-expanded="false" aria-controls="docs-nav" aria-label="Menu"></button>
+    <button class="z-btn z-btn--quiet z-btn--icon z-btn--sm doc__theme" data-theme-toggle></button>
+  </header>
+  <nav class="doc__nav" id="docs-nav" aria-label="Design system sections" data-docs-nav></nav>
+  <main class="doc__main">
+    <div class="doc__content">
+      <section class="sec__head">
+        <h1>Foundations</h1>
+        <p>The raw material of the system. Products use scales for space, radius and type, and reach color only through semantic roles.</p>
+      </section>
+
+      <section class="sec" id="color">
+        <div class="sec__head"><h2>Color</h2><p>Seven scales distilled from the emblem. Products never reference a scale step directly in UI; they use a semantic role, and each theme maps roles onto the scales.</p><span class="sec__token">tokens/primitives/color.json · tokens/semantic/{light,dark}/theme.json</span></div>
+        <div class="z-grid">
+          <div class="span-6"><h3 class="z-text-title">Canopy teal</h3><p class="z-text-body-sm z-muted">The night sky of the emblem. Primary actions by day, brand text, links and selection.</p><div class="swatches" data-swatches="teal" style="margin-top:var(--zld-space-8)"></div></div>
+          <div class="span-6"><h3 class="z-text-title">Lantern gold</h3><p class="z-text-body-sm z-muted">The glowing door and the brass ring. The accent, the signature, and the primary action by night.</p><div class="swatches" data-swatches="gold" style="margin-top:var(--zld-space-8)"></div></div>
+          <div class="span-6"><h3 class="z-text-title">Foliage green</h3><p class="z-text-body-sm z-muted">The tree canopy. Success states and the warmer end of data series.</p><div class="swatches" data-swatches="green" style="margin-top:var(--zld-space-8)"></div></div>
+          <div class="span-6"><h3 class="z-text-title">Ink</h3><p class="z-text-body-sm z-muted">Neutrals with a blue-green cast: mist at the light end, midnight at the dark end.</p><div class="swatches" data-swatches="ink" style="margin-top:var(--zld-space-8)"></div></div>
+          <div class="span-6"><h3 class="z-text-title">Castle slate</h3><p class="z-text-body-sm z-muted">The castle silhouette. Informational states and cool secondary data.</p><div class="swatches" data-swatches="slate" style="margin-top:var(--zld-space-8)"></div></div>
+          <div class="span-6"><h3 class="z-text-title">Error red and warning amber</h3><p class="z-text-body-sm z-muted">Earthy, not neon. Amber is deliberately more orange than lantern gold so the two never read as the same signal.</p><div class="swatches" data-swatches="red" style="margin-top:var(--zld-space-8)"></div><div class="swatches" data-swatches="amber" style="margin-top:var(--zld-space-8)"></div></div>
+        </div>
+        <h3 class="z-text-title" style="margin-top:var(--zld-space-16)">Semantic roles</h3>
+        <div class="z-grid">
+          <div class="span-6 z-stack z-stack--compact"><span class="z-text-label">Day</span><div class="z-stack z-stack--compact" data-roles="light"></div></div>
+          <div class="span-6 z-stack z-stack--compact"><span class="z-text-label">Night</span><div class="z-stack z-stack--compact" data-roles="dark"></div></div>
+        </div>
+        <div class="notes"><p><strong>Rules.</strong> Text needs 4.5:1 against its surface, control boundaries and focus rings need 3:1. Gold cannot reach 3:1 on light surfaces by itself, so lantern fills on light surfaces always carry the <code>accent.border</code> outline. Never use color alone to carry meaning: pair every status with text or an icon.</p></div>
+      </section>
+
+      <section class="sec" id="typography">
+        <div class="sec__head"><h2>Typography</h2><p>Bricolage Grotesque gives headings their character; Hanken Grotesk keeps the interface calm and legible; JetBrains Mono is reserved for file names and code-like values; Vazirmatn serves Persian.</p><span class="sec__token">tokens/primitives/typography.json · tokens/semantic/shared/semantic.json</span></div>
+        <div class="specimen">
+          <div class="specimen__row"><span>Display</span><p class="z-text-display">Resize, convert, and compress</p></div>
+          <div class="specimen__row"><span>Heading 1</span><h1>Batch download ready</h1></div>
+          <div class="specimen__row"><span>Heading 2</span><h2>Your files stay on this device</h2></div>
+          <div class="specimen__row"><span>Heading 3</span><h3>Output settings</h3></div>
+          <div class="specimen__row"><span>Heading 4</span><h4>Presets</h4></div>
+          <div class="specimen__row"><span>Title</span><p class="z-text-title">moonlit-valley.png</p></div>
+          <div class="specimen__row"><span>Body large</span><p class="z-text-body-lg">Drop images anywhere on this page, or browse your files. Everything is processed on your device.</p></div>
+          <div class="specimen__row"><span>Body</span><p>Aspect ratio is preserved and smaller images are never upscaled. Predictable output names keep batches tidy.</p></div>
+          <div class="specimen__row"><span>Body small</span><p class="z-text-body-sm">Quality 82% is the recommended balance for photographs.</p></div>
+          <div class="specimen__row"><span>Label</span><span class="z-text-label">Output format</span></div>
+          <div class="specimen__row"><span>Caption</span><span class="z-text-caption">Saved 61% space on average</span></div>
+          <div class="specimen__row"><span>Metric</span><span class="z-text-metric">18.4 MB</span></div>
+          <div class="specimen__row"><span>Code</span><code class="z-text-body-sm">DSC_0482_1920x1280.webp</code></div>
+          <div class="specimen__row"><span>Italic</span><p><em>Watermarks are planned for a later release.</em></p></div>
+        </div>
+        <h3 class="z-text-title" style="margin-top:var(--zld-space-16)">Type scale</h3>
+        <div class="z-table-wrap"><table class="type-table">
+          <thead><tr><th>Role</th><th>Family</th><th>Size / line</th><th>Weight</th><th>Tracking</th><th>Use</th></tr></thead>
+          <tbody>
+            <tr><td><code>text.display</code></td><td>Bricolage Grotesque</td><td>60 / 69</td><td>700</td><td>-0.02em</td><td>Marketing moments only</td></tr>
+            <tr><td><code>text.heading.1</code></td><td>Bricolage Grotesque</td><td>30 / 34.5</td><td>600</td><td>-0.02em</td><td>Page title</td></tr>
+            <tr><td><code>text.heading.2</code></td><td>Bricolage Grotesque</td><td>24 / 31</td><td>600</td><td>-0.01em</td><td>Section title</td></tr>
+            <tr><td><code>text.heading.3</code></td><td>Hanken Grotesk</td><td>20 / 26</td><td>600</td><td>-0.01em</td><td>Card group</td></tr>
+            <tr><td><code>text.heading.4</code></td><td>Hanken Grotesk</td><td>18 / 27</td><td>600</td><td>0</td><td>Small group</td></tr>
+            <tr><td><code>text.title</code></td><td>Hanken Grotesk</td><td>16 / 24</td><td>600</td><td>0</td><td>Card title, list item title</td></tr>
+            <tr><td><code>text.body.lg</code></td><td>Hanken Grotesk</td><td>18 / 29</td><td>400</td><td>0</td><td>Lead paragraph</td></tr>
+            <tr><td><code>text.body.md</code></td><td>Hanken Grotesk</td><td>16 / 26</td><td>400</td><td>0</td><td>Default body</td></tr>
+            <tr><td><code>text.body.sm</code></td><td>Hanken Grotesk</td><td>14 / 21</td><td>400</td><td>0</td><td>Dense UI, table cells, hints</td></tr>
+            <tr><td><code>text.label</code></td><td>Hanken Grotesk</td><td>14 / 21</td><td>500</td><td>0</td><td>Buttons, field labels, tabs</td></tr>
+            <tr><td><code>text.caption</code></td><td>Hanken Grotesk</td><td>12 / 18</td><td>400</td><td>0</td><td>Metadata, timestamps. Never smaller</td></tr>
+            <tr><td><code>text.metric</code></td><td>Bricolage Grotesque</td><td>30 / 34.5</td><td>600</td><td>-0.01em</td><td>Key numbers, tabular</td></tr>
+            <tr><td><code>text.code</code></td><td>JetBrains Mono</td><td>14 / 21</td><td>400</td><td>0</td><td>File names, identifiers</td></tr>
+          </tbody>
+        </table></div>
+        <div class="lang" lang="fa" dir="rtl">
+          <p style="font-size:1.125rem">تصاویر خود را اینجا رها کنید یا فایل‌ها را انتخاب کنید. همه‌چیز روی دستگاه شما پردازش می‌شود و چیزی آپلود نمی‌شود.</p>
+          <p class="z-text-caption">کیفیت ۸۲٪ · اصلی ۴۰۳۲ × ۳۰۲۴ پیکسل · ۲٫۴ مگابایت → فشرده‌شده ۴۱۸ کیلوبایت</p>
+        </div>
+        <div class="notes"><p><strong>Persian and right-to-left.</strong> Vazirmatn is the Persian face. Under <code>lang="fa"</code> or <code>dir="rtl"</code>, letter-spacing resets to zero (Arabic script must never be tracked), line-height grows by about 0.25 to room diacritics and descenders, numerals follow the locale, and every layout mirrors through logical properties (<code>margin-inline</code>, <code>inset-inline-start</code>) rather than left and right.</p></div>
+      </section>
+
+      <section class="sec" id="spacing">
+        <div class="sec__head"><h2>Spacing</h2><p>A 4px grid named by pixel size, so <code>space.16</code> is always 16px. Layouts step by 8; 2px steps exist for hairline optical adjustments only.</p><span class="sec__token">tokens/primitives/dimension.json → space</span></div>
+        <div class="scale" data-space></div>
+        <div class="z-grid" style="margin-top:var(--zld-space-16)">
+          <div class="span-6"><h3 class="z-text-title">Layout roles</h3><div class="z-table-wrap"><table class="type-table"><tbody>
+            <tr><td><code>layout.page.gutter</code></td><td>16 / 24 / 32</td><td>Page edge by breakpoint</td></tr>
+            <tr><td><code>layout.page.section</code></td><td>64</td><td>Between page sections (96 from lg)</td></tr>
+            <tr><td><code>layout.card.padding</code></td><td>24</td><td>Card interior (16 on mobile)</td></tr>
+            <tr><td><code>layout.card.gap</code></td><td>16</td><td>Between card sections</td></tr>
+            <tr><td><code>layout.stack.gap</code></td><td>16 / 8</td><td>Default and compact stacks</td></tr>
+            <tr><td><code>layout.grid.gap</code></td><td>24</td><td>Grid gutters</td></tr>
+            <tr><td><code>control.gap</code></td><td>8</td><td>Between icon and label, between buttons</td></tr>
+          </tbody></table></div></div>
+          <div class="span-6"><h3 class="z-text-title">Control sizes</h3><div class="z-table-wrap"><table class="type-table"><tbody>
+            <tr><td><code>control.height.xs</code></td><td>28</td><td>Dense tables and compact toolbars only</td></tr>
+            <tr><td><code>control.height.sm</code></td><td>32</td><td>Secondary controls, badges with actions</td></tr>
+            <tr><td><code>control.height.md</code></td><td>40</td><td>Default for buttons, inputs, selects, tabs</td></tr>
+            <tr><td><code>control.height.lg</code></td><td>48</td><td>Primary page actions and touch-first layouts</td></tr>
+            <tr><td><code>size.target.touch</code></td><td>44</td><td>Smallest touch target; add padding to hit areas when visuals are smaller</td></tr>
+          </tbody></table></div></div>
+        </div>
+      </section>
+
+      <section class="sec" id="layout">
+        <div class="sec__head"><h2>Layout</h2><p>A 12-column grid with three content widths. Columns collapse to a single column below 768px and reflow in pairs from 1024px.</p></div>
+        <div class="demo">
+          <div class="z-grid">
+            <div class="span-3@xl span-6"><div class="scale__bar" style="width:100%;height:3rem"></div><p class="z-text-caption">span 3 of 12</p></div>
+            <div class="span-9@xl span-6"><div class="scale__bar" style="width:100%;height:3rem;opacity:.7"></div><p class="z-text-caption">span 9 of 12</p></div>
+            <div class="span-4"><div class="scale__bar" style="width:100%;height:3rem;opacity:.5"></div><p class="z-text-caption">span 4</p></div>
+            <div class="span-8"><div class="scale__bar" style="width:100%;height:3rem;opacity:.4"></div><p class="z-text-caption">span 8</p></div>
+            <div class="span-6"><div class="scale__bar" style="width:100%;height:3rem;opacity:.3"></div><p class="z-text-caption">span 6</p></div>
+            <div class="span-6"><div class="scale__bar" style="width:100%;height:3rem;opacity:.3"></div><p class="z-text-caption">span 6</p></div>
+          </div>
+        </div>
+        <div class="z-table-wrap"><table class="type-table">
+          <thead><tr><th>Breakpoint</th><th>From</th><th>Layout behavior</th><th>Navigation</th></tr></thead>
+          <tbody>
+            <tr><td>phone</td><td>0</td><td>Single column, 16px gutters, cards stack, actions at the bottom</td><td>Top bar with a menu button; rail hidden</td></tr>
+            <tr><td><code>breakpoint.sm</code></td><td>640</td><td>Two short columns for compact forms</td><td>Same as phone</td></tr>
+            <tr><td><code>breakpoint.md</code></td><td>768</td><td>Paired columns, 24px gutters</td><td>Horizontal tabs fit; rail still hidden</td></tr>
+            <tr><td><code>breakpoint.lg</code></td><td>1024</td><td>12-column grid active, 32px gutters, side panels allowed</td><td>Collapsible rail appears</td></tr>
+            <tr><td><code>breakpoint.xl</code></td><td>1280</td><td>Full layouts; settings panels become sticky</td><td>Expanded rail</td></tr>
+          </tbody>
+        </table></div>
+        <div class="z-inline"><span class="z-badge z-badge--neutral">container.prose · 672px</span><span class="z-badge z-badge--neutral">container.content · 1200px</span><span class="z-badge z-badge--neutral">container.wide · 1440px</span></div>
+      </section>
+
+      <section class="sec" id="radius-elevation">
+        <div class="sec__head"><h2>Radius and elevation</h2><p>Controls share one radius so they align inside inputs and toolbars; containers are softer; overlays softer still. Elevation is restrained: borders first, shadows second.</p></div>
+        <div class="z-grid">
+          <div class="span-6"><h3 class="z-text-title">Radius</h3><div class="radii" data-radii></div></div>
+          <div class="span-6"><h3 class="z-text-title">Elevation</h3><div class="elevations" data-elevations></div></div>
+        </div>
+        <div class="z-table-wrap"><table class="type-table"><tbody>
+          <tr><td><code>radius.xs · 4</code></td><td>Checkboxes, tags, thumbnails</td></tr>
+          <tr><td><code>radius.sm · 6</code></td><td>Tooltips, menu items, small chips</td></tr>
+          <tr><td><code>radius.md · 8</code></td><td>All controls: buttons, inputs, selects, switches' containers</td></tr>
+          <tr><td><code>radius.lg · 12</code></td><td>Cards, file rows, drop zones</td></tr>
+          <tr><td><code>radius.xl · 16</code></td><td>Dialogs, drawers, large panels</td></tr>
+          <tr><td><code>radius.full</code></td><td>Avatars, badges, pills, dots</td></tr>
+          <tr><td><code>elevation.1</code></td><td>Raised cards, hovered list items</td></tr>
+          <tr><td><code>elevation.2</code></td><td>Menus, popovers, autocomplete</td></tr>
+          <tr><td><code>elevation.3</code></td><td>Dialogs and drawers</td></tr>
+          <tr><td><code>elevation.4</code></td><td>Toasts, above dialogs</td></tr>
+          <tr><td><code>elevation.lantern</code></td><td>The signature glow on the active or primary element</td></tr>
+        </tbody></table></div>
+      </section>
+
+      <section class="sec" id="motion">
+        <div class="sec__head"><h2>Motion</h2><p>Motion answers actions; it never decorates. Four durations, two curves, and a hard stop for people who prefer less movement.</p><span class="sec__token">tokens/primitives/motion.json</span></div>
+        <div class="z-inline" style="gap:1.5rem">
+          <button class="z-btn z-btn--primary" id="motion-demo">Run a transition</button>
+          <span class="z-text-body-sm z-muted" id="motion-out">Hover, press and focus transitions run at 75–150ms.</span>
+        </div>
+        <div class="z-table-wrap"><table class="type-table"><tbody>
+          <tr><td><code>duration.instant · 75ms</code></td><td>Color and opacity on hover, press, focus</td></tr>
+          <tr><td><code>duration.fast · 150ms</code></td><td>Tooltips, small reveals, control state changes</td></tr>
+          <tr><td><code>duration.base · 250ms</code></td><td>Expand and collapse, menus, dialogs entering</td></tr>
+          <tr><td><code>duration.slow · 400ms</code></td><td>Drawers, page-level transitions, large layout shifts</td></tr>
+          <tr><td><code>ease.standard</code></td><td><code>cubic-bezier(0.2, 0, 0, 1)</code>: quick start, soft landing. Elements that enter and stay</td></tr>
+          <tr><td><code>ease.exit</code></td><td><code>cubic-bezier(0.4, 0, 1, 1)</code>: accelerate away. Elements leaving</td></tr>
+        </tbody></table></div>
+        <div class="notes"><p><strong>Reduced motion.</strong> Under <code>prefers-reduced-motion: reduce</code>, transitions and animations collapse to near-zero duration and indeterminate progress becomes a static full bar. Nothing in the system depends on animation to communicate state.</p></div>
+      </section>
+
+      <section class="sec" id="icons">
+        <div class="sec__head"><h2>Icons</h2><p>A 24-grid stroke set at 1.75px with rounded caps. Icons are 16, 20 or 24px, inherit the text color, and are decorative unless they are the only label.</p></div>
+        <div class="pill-row" id="icon-row"></div>
+        <div class="notes"><p><strong>Usage.</strong> Pair an icon with a label whenever space allows. An icon-only control needs an accessible name. Never use an emoji as an icon; the set is drawn to match the typography's weight.</p></div>
+      </section>
+
+      <section class="sec" id="depth">
+        <div class="sec__head"><h2>Stacking order</h2><p>Eight layers keep overlays predictable across products.</p></div>
+        <div class="z-table-wrap"><table class="type-table"><tbody>
+          <tr><td><code>depth.base · 0</code></td><td>Page content</td><td><code>depth.dropdown · 40</code></td><td>Menus, popovers, autocomplete</td></tr>
+          <tr><td><code>depth.sticky · 20</code></td><td>Sticky headers, table headers</td><td><code>depth.overlay · 50</code></td><td>Scrims and sheets</td></tr>
+          <tr><td><code>depth.rail · 30</code></td><td>Navigation rail</td><td><code>depth.modal · 60</code></td><td>Dialogs and drawers</td></tr>
+          <tr><td><code>depth.toast · 70</code></td><td>Toasts, above dialogs</td><td><code>depth.tooltip · 80</code></td><td>Tooltips</td></tr>
+        </tbody></table></div>
+      </section>
+    </div>
+  </main>
+  <script src="assets/showcase.js"></script>
+  <script src="assets/foundations.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const names = ['upload', 'image', 'resize', 'swap', 'compress', 'download', 'zip', 'sun', 'moon', 'check', 'info', 'warning', 'error', 'success', 'search', 'settings', 'user', 'trash', 'eye', 'copy', 'grid', 'list', 'folder', 'lock', 'home', 'filter', 'help'];
+      document.getElementById('icon-row').innerHTML = names.map((n) => `<span class="z-inline z-stack--compact" style="flex-direction:column;gap:.25rem;width:4rem;padding:.5rem;border:1px solid var(--zld-color-border-default);border-radius:var(--zld-radius-md)">${Z.icon(n, 'z-icon--lg')}<code style="font-size:.625rem;color:var(--zld-color-text-muted)">${n}</code></span>`).join('');
+      const demo = document.getElementById('motion-demo'); const out = document.getElementById('motion-out');
+      demo.addEventListener('click', () => { demo.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-6px)' }, { transform: 'translateY(0)' }], { duration: 400, easing: 'cubic-bezier(0.2, 0, 0, 1)' }); out.textContent = 'That was duration.base with ease.standard.'; });
+    });
+  </script>
+</body>
+</html>

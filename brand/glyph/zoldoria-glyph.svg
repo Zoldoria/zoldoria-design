@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" role="img" aria-labelledby="t">
+  <title id="t">Zoldoria</title>
+  <!-- Ring: the emblem's brass ring -->
+  <circle cx="12" cy="12" r="11" stroke="currentColor" stroke-width="1.5"/>
+  <!-- Canopy: the tree crown -->
+  <path d="M7.6 12.6a3.1 3.1 0 0 1-.9-6.1 4.3 4.3 0 0 1 8.3-1.2 3.3 3.3 0 0 1 2.6 5.6 3 3 0 0 1-2.6 1.7z" fill="currentColor"/>
+  <!-- Trunk -->
+  <path d="M9.3 12.4h5.4l.7 6.4H8.6z" fill="currentColor"/>
+  <!-- Door: the lantern -->
+  <path d="M12 14.1c1.1 0 1.9.9 1.9 1.9v2.8h-3.8V16c0-1 .8-1.9 1.9-1.9z" fill="var(--zld-glyph-door, #e0b13a)"/>
+</svg>

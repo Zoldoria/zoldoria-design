@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overlays and feedback · Zoldoria Design</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/showcase.css">
+  <link rel="stylesheet" href="assets/pages.css">
+  <script>try{var t=localStorage.getItem('zld-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}</script>
+</head>
+<body class="doc">
+  <header class="doc__top">
+    <a class="doc__brand" href="index.html"><span data-glyph="24"></span>Zoldoria <small>Design</small></a>
+    <button class="z-btn z-btn--quiet z-btn--icon z-btn--sm doc__toggle" data-nav-toggle data-icon="menu" aria-expanded="false" aria-controls="docs-nav" aria-label="Menu"></button>
+    <button class="z-btn z-btn--quiet z-btn--icon z-btn--sm doc__theme" data-theme-toggle></button>
+  </header>
+  <nav class="doc__nav" id="docs-nav" aria-label="Design system sections" data-docs-nav></nav>
+  <main class="doc__main">
+    <div class="doc__content">
+      <section class="sec__head"><h1>Overlays and feedback</h1><p>Tooltips identify, popovers choose, dialogs decide, toasts confirm. Each layer sits at its own depth and never covers the control that opened it.</p></section>
+
+      <section class="sec" id="tooltip">
+        <div class="sec__head"><h2>Tooltip</h2><p>Short identifying text for icon-only controls. Appears after 300ms on hover, immediately on focus, leaves on Escape. Never holds actions or essential information.</p><span class="sec__token">text.caption inverted · radius.sm · elevation.2 · depth.tooltip</span></div>
+        <div class="demo demo--surface"><div class="z-inline" style="position:relative;gap:1.5rem">
+          <button class="z-btn z-btn--quiet z-btn--icon" aria-label="Copy link" data-tooltip="#tip-copy"><span data-icon="copy"></span></button><span class="z-tooltip" id="tip-copy" role="tooltip">Copy link</span>
+          <button class="z-btn z-btn--secondary" data-tooltip="#tip-save">Save preset</button><span class="z-tooltip" id="tip-save" role="tooltip">Presets are stored on this device</span>
+        </div></div>
+      </section>
+
+      <section class="sec" id="popover">
+        <div class="sec__head"><h2>Popover and menu</h2><p>A small floating surface for a short list of choices or a compact form. Opens on click, closes on outside click and Escape, returns focus to the trigger.</p><span class="sec__token">bg.overlay · radius.lg · elevation.2 · depth.dropdown</span></div>
+        <div class="demo demo--surface"><div style="position:relative">
+          <button class="z-btn z-btn--secondary" aria-haspopup="menu" aria-expanded="false" data-menu="#menu-export">Export as<span data-icon="chevron-down" style="display:inline-flex"></span></button>
+          <div class="z-popover z-menu" id="menu-export" role="menu" hidden>
+            <button role="menuitemradio" aria-checked="true"><span data-icon="check"></span>WebP · 82% quality</button>
+            <button role="menuitemradio" aria-checked="false">JPEG · 90% quality</button>
+            <button role="menuitemradio" aria-checked="false">PNG · lossless</button>
+          </div>
+        </div></div>
+      </section>
+
+      <section class="sec" id="dialog">
+        <div class="sec__head"><h2>Dialog and drawer</h2><p>Dialogs interrupt for a decision that cannot be undone or cannot be made inline. Drawers hold a secondary task that needs context from the page behind it.</p><span class="sec__token">bg.overlay · radius.xl · elevation.3 · depth.modal · scrim bg.scrim</span></div>
+        <div class="demo demo--surface"><div class="z-inline" style="gap:1rem">
+          <button class="z-btn z-btn--danger" data-dialog="#dlg-delete">Delete 3 files</button>
+          <button class="z-btn z-btn--secondary" data-dialog="#dlg-drawer">Batch settings</button>
+        </div></div>
+        <dialog class="z-dialog-backdrop" id="dlg-delete" aria-labelledby="dlg-delete-title">
+          <div class="z-dialog" role="document">
+            <div class="z-dialog__header"><h2 id="dlg-delete-title" class="z-text-title" style="font-size:var(--zld-text-heading-3-font-size)">Delete 3 files?</h2><button class="z-btn z-btn--quiet z-btn--icon z-btn--sm" data-close aria-label="Close"><span data-icon="close"></span></button></div>
+            <p class="z-text-body-sm z-muted">moonlit-valley.png, golden-hour.png and morning-mist.png will be removed from this batch. This cannot be undone, but your originals on disk are not affected.</p>
+            <div class="z-dialog__footer"><button class="z-btn z-btn--quiet" data-close>Keep files</button><button class="z-btn z-btn--danger" data-close>Delete</button></div>
+          </div>
+        </dialog>
+        <dialog class="z-drawer-backdrop" id="dlg-drawer" aria-labelledby="dlg-drawer-title">
+          <div class="z-drawer" role="dialog" aria-modal="true">
+            <div class="z-dialog__header"><h2 id="dlg-drawer-title" class="z-text-title" style="font-size:var(--zld-text-heading-3-font-size)">Batch settings</h2><button class="z-btn z-btn--quiet z-btn--icon z-btn--sm" data-close aria-label="Close"><span data-icon="close"></span></button></div>
+            <div class="z-field"><label class="z-field__label" for="dr-name">Naming pattern</label><input class="z-input" id="dr-name" value="{name}-{width}x{height}"><span class="z-field__hint">Available fields: name, width, height, index.</span></div>
+            <label class="z-switch"><input type="checkbox" checked><span class="z-switch__track"></span>Skip files that would grow larger</label>
+            <div class="z-dialog__footer" style="margin-top:auto"><button class="z-btn z-btn--quiet" data-close>Cancel</button><button class="z-btn z-btn--primary" data-close>Save settings</button></div>
+          </div>
+        </dialog>
+        <div class="notes"><p><strong>Behavior.</strong> Built on the native <code>dialog</code> element: focus moves in on open and returns to the trigger on close, Escape closes, the scrim is clickable. The drawer enters from the inline-end edge over <code>duration.slow</code>; dialogs scale in over <code>duration.base</code>.</p></div>
+      </section>
+
+      <section class="sec" id="alert">
+        <div class="sec__head"><h2>Alert and toast</h2><p>Alerts live in the flow where the user is looking and stay until resolved or dismissed. Toasts confirm completed actions briefly and never carry the only copy of a message.</p><span class="sec__token">feedback.{tone}.{bg,border,text} · text.body.sm · toast bg.raised elevation.4 depth.toast</span></div>
+        <div class="demo" data-demo="alerts"></div>
+        <div class="demo demo--surface"><div class="z-inline" style="gap:.75rem">
+          <button class="z-btn z-btn--primary" onclick="Z.toast({ title: 'ZIP downloaded', body: '12 files packed on this device.' })">Success toast</button>
+          <button class="z-btn z-btn--secondary" onclick="Z.toast({ title: 'Two files skipped', body: 'They would be larger after conversion.', tone: 'warning' })">Warning toast</button>
+          <button class="z-btn z-btn--secondary" onclick="Z.toast({ title: 'Could not reach the clipboard', body: 'Select the text and copy it manually.', tone: 'danger' })">Danger toast</button>
+        </div></div>
+        <div class="z-table-wrap"><table class="type-table">
+          <thead><tr><th>Channel</th><th>Use when</th><th>Announce</th><th>Lifespan</th></tr></thead>
+          <tbody>
+            <tr><td>Inline error under a field</td><td>One field is wrong</td><td><code>aria-describedby</code></td><td>Until fixed</td></tr>
+            <tr><td>Alert in flow</td><td>A problem or notice affects the whole form or panel</td><td><code>role="alert"</code> or <code>status</code></td><td>Until resolved or dismissed</td></tr>
+            <tr><td>Toast</td><td>An action the user took has completed</td><td><code>role="status"</code>, polite</td><td>About 4.5 seconds, dismissible, pauses on hover</td></tr>
+            <tr><td>Dialog</td><td>A decision blocks progress</td><td>Focus moves into the dialog</td><td>Until decided</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="sec" id="progress">
+        <div class="sec__head"><h2>Progress, spinner, skeleton</h2><p>Determinate progress when the work is countable, an indeterminate bar for short unknown waits, a spinner inside the control that started the work, skeletons for content that is loading into a known shape.</p></div>
+        <div class="demo demo--surface" data-demo="progress"></div>
+        <div class="demo demo--surface" data-demo="skeleton"></div>
+        <div class="notes"><p><strong>Timing.</strong> Below 150ms show nothing. Between 150ms and 1s, delay the indicator so quick work does not flash. Above 1s, show a spinner or progress. Long batches show "8 of 12" style counts and always allow canceling.</p></div>
+      </section>
+    </div>
+  </main>
+  <script src="assets/showcase.js"></script>
+</body>
+</html>

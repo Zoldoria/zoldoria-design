@@ -1,0 +1,431 @@
+{
+  "generatedAt": "2026-12-30T08:27:20.449Z",
+  "standard": "WCAG 2.2 AA (axe-core wcag2a, wcag2aa, wcag22aa)",
+  "results": [
+    {
+      "page": "index",
+      "theme": "light",
+      "viewport": "desktop",
+      "violations": 0,
+      "passes": 20
+    },
+    {
+      "page": "foundations",
+      "theme": "light",
+      "viewport": "desktop",
+      "violations": 0,
+      "passes": 23
+    },
+    {
+      "page": "components-actions",
+      "theme": "light",
+      "viewport": "desktop",
+      "violations": 0,
+      "passes": 22
+    },
+    {
+      "page": "components-forms",
+      "theme": "light",
+      "viewport": "desktop",
+      "violations": 0,
+      "passes": 28
+    },
+    {
+      "page": "components-overlays",
+      "theme": "light",
+      "viewport": "desktop",
+      "violations": 0,
+      "passes": 28
+    },
+    {
+      "page": "components-navigation",
+      "theme": "light",
+      "viewport": "desktop",
+      "violations": 0,
+      "passes": 27
+    },
+    {
+      "page": "components-media",
+      "theme": "light",
+      "viewport": "desktop",
+      "violations": 0,
+      "passes": 27
+    },
+    {
+      "page": "patterns",
+      "theme": "light",
+      "viewport": "desktop",
+      "violations": 0,
+      "passes": 22
+    },
+    {
+      "page": "shell",
+      "theme": "light",
+      "viewport": "desktop",
+      "violations": 0,
+      "passes": 22
+    },
+    {
+      "page": "image-tools",
+      "theme": "light",
+      "viewport": "desktop",
+      "violations": 0,
+      "passes": 32
+    },
+    {
+      "page": "index",
+      "theme": "light",
+      "viewport": "tablet",
+      "violations": 0,
+      "passes": 18
+    },
+    {
+      "page": "foundations",
+      "theme": "light",
+      "viewport": "tablet",
+      "violations": 0,
+      "passes": 21
+    },
+    {
+      "page": "components-actions",
+      "theme": "light",
+      "viewport": "tablet",
+      "violations": 0,
+      "passes": 20
+    },
+    {
+      "page": "components-forms",
+      "theme": "light",
+      "viewport": "tablet",
+      "violations": 0,
+      "passes": 26
+    },
+    {
+      "page": "components-overlays",
+      "theme": "light",
+      "viewport": "tablet",
+      "violations": 0,
+      "passes": 26
+    },
+    {
+      "page": "components-navigation",
+      "theme": "light",
+      "viewport": "tablet",
+      "violations": 0,
+      "passes": 25
+    },
+    {
+      "page": "components-media",
+      "theme": "light",
+      "viewport": "tablet",
+      "violations": 0,
+      "passes": 25
+    },
+    {
+      "page": "patterns",
+      "theme": "light",
+      "viewport": "tablet",
+      "violations": 0,
+      "passes": 22
+    },
+    {
+      "page": "shell",
+      "theme": "light",
+      "viewport": "tablet",
+      "violations": 0,
+      "passes": 20
+    },
+    {
+      "page": "image-tools",
+      "theme": "light",
+      "viewport": "tablet",
+      "violations": 0,
+      "passes": 30
+    },
+    {
+      "page": "index",
+      "theme": "light",
+      "viewport": "mobile",
+      "violations": 0,
+      "passes": 19
+    },
+    {
+      "page": "foundations",
+      "theme": "light",
+      "viewport": "mobile",
+      "violations": 0,
+      "passes": 22
+    },
+    {
+      "page": "components-actions",
+      "theme": "light",
+      "viewport": "mobile",
+      "violations": 0,
+      "passes": 21
+    },
+    {
+      "page": "components-forms",
+      "theme": "light",
+      "viewport": "mobile",
+      "violations": 0,
+      "passes": 26
+    },
+    {
+      "page": "components-overlays",
+      "theme": "light",
+      "viewport": "mobile",
+      "violations": 0,
+      "passes": 26
+    },
+    {
+      "page": "components-navigation",
+      "theme": "light",
+      "viewport": "mobile",
+      "violations": 0,
+      "passes": 26
+    },
+    {
+      "page": "components-media",
+      "theme": "light",
+      "viewport": "mobile",
+      "violations": 0,
+      "passes": 25
+    },
+    {
+      "page": "patterns",
+      "theme": "light",
+      "viewport": "mobile",
+      "violations": 0,
+      "passes": 23
+    },
+    {
+      "page": "shell",
+      "theme": "light",
+      "viewport": "mobile",
+      "violations": 0,
+      "passes": 21
+    },
+    {
+      "page": "image-tools",
+      "theme": "light",
+      "viewport": "mobile",
+      "violations": 0,
+      "passes": 30
+    },
+    {
+      "page": "index",
+      "theme": "dark",
+      "viewport": "desktop",
+      "violations": 0,
+      "passes": 20
+    },
+    {
+      "page": "foundations",
+      "theme": "dark",
+      "viewport": "desktop",
+      "violations": 0,
+      "passes": 23
+    },
+    {
+      "page": "components-actions",
+      "theme": "dark",
+      "viewport": "desktop",
+      "violations": 0,
+      "passes": 22
+    },
+    {
+      "page": "components-forms",
+      "theme": "dark",
+      "viewport": "desktop",
+      "violations": 0,
+      "passes": 28
+    },
+    {
+      "page": "components-overlays",
+      "theme": "dark",
+      "viewport": "desktop",
+      "violations": 0,
+      "passes": 28
+    },
+    {
+      "page": "components-navigation",
+      "theme": "dark",
+      "viewport": "desktop",
+      "violations": 0,
+      "passes": 27
+    },
+    {
+      "page": "components-media",
+      "theme": "dark",
+      "viewport": "desktop",
+      "violations": 0,
+      "passes": 27
+    },
+    {
+      "page": "patterns",
+      "theme": "dark",
+      "viewport": "desktop",
+      "violations": 0,
+      "passes": 22
+    },
+    {
+      "page": "shell",
+      "theme": "dark",
+      "viewport": "desktop",
+      "violations": 0,
+      "passes": 22
+    },
+    {
+      "page": "image-tools",
+      "theme": "dark",
+      "viewport": "desktop",
+      "violations": 0,
+      "passes": 32
+    },
+    {
+      "page": "index",
+      "theme": "dark",
+      "viewport": "tablet",
+      "violations": 0,
+      "passes": 18
+    },
+    {
+      "page": "foundations",
+      "theme": "dark",
+      "viewport": "tablet",
+      "violations": 0,
+      "passes": 21
+    },
+    {
+      "page": "components-actions",
+      "theme": "dark",
+      "viewport": "tablet",
+      "violations": 0,
+      "passes": 20
+    },
+    {
+      "page": "components-forms",
+      "theme": "dark",
+      "viewport": "tablet",
+      "violations": 0,
+      "passes": 26
+    },
+    {
+      "page": "components-overlays",
+      "theme": "dark",
+      "viewport": "tablet",
+      "violations": 0,
+      "passes": 26
+    },
+    {
+      "page": "components-navigation",
+      "theme": "dark",
+      "viewport": "tablet",
+      "violations": 0,
+      "passes": 25
+    },
+    {
+      "page": "components-media",
+      "theme": "dark",
+      "viewport": "tablet",
+      "violations": 0,
+      "passes": 25
+    },
+    {
+      "page": "patterns",
+      "theme": "dark",
+      "viewport": "tablet",
+      "violations": 0,
+      "passes": 22
+    },
+    {
+      "page": "shell",
+      "theme": "dark",
+      "viewport": "tablet",
+      "violations": 0,
+      "passes": 20
+    },
+    {
+      "page": "image-tools",
+      "theme": "dark",
+      "viewport": "tablet",
+      "violations": 0,
+      "passes": 30
+    },
+    {
+      "page": "index",
+      "theme": "dark",
+      "viewport": "mobile",
+      "violations": 0,
+      "passes": 19
+    },
+    {
+      "page": "foundations",
+      "theme": "dark",
+      "viewport": "mobile",
+      "violations": 0,
+      "passes": 22
+    },
+    {
+      "page": "components-actions",
+      "theme": "dark",
+      "viewport": "mobile",
+      "violations": 0,
+      "passes": 21
+    },
+    {
+      "page": "components-forms",
+      "theme": "dark",
+      "viewport": "mobile",
+      "violations": 0,
+      "passes": 26
+    },
+    {
+      "page": "components-overlays",
+      "theme": "dark",
+      "viewport": "mobile",
+      "violations": 0,
+      "passes": 26
+    },
+    {
+      "page": "components-navigation",
+      "theme": "dark",
+      "viewport": "mobile",
+      "violations": 0,
+      "passes": 26
+    },
+    {
+      "page": "components-media",
+      "theme": "dark",
+      "viewport": "mobile",
+      "violations": 0,
+      "passes": 25
+    },
+    {
+      "page": "patterns",
+      "theme": "dark",
+      "viewport": "mobile",
+      "violations": 0,
+      "passes": 23
+    },
+    {
+      "page": "shell",
+      "theme": "dark",
+      "viewport": "mobile",
+      "violations": 0,
+      "passes": 21
+    },
+    {
+      "page": "image-tools",
+      "theme": "dark",
+      "viewport": "mobile",
+      "violations": 0,
+      "passes": 30
+    }
+  ],
+  "violations": [],
+  "keyboard": {
+    "focusMovesIntoDialog": true,
+    "focusReturnsToTrigger": true
+  }
+}

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Application shell · Zoldoria Design</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/showcase.css">
+  <link rel="stylesheet" href="assets/pages.css">
+  <script>try{var t=localStorage.getItem('zld-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}</script>
+  <style>
+    /* Shell demo frame: the shell is rendered inside a fixed-height window so the showcase chrome stays available. */
+    .frame { height: min(46rem, calc(100dvh - 3.5rem)); border: 1px solid var(--zld-color-border-default); border-radius: var(--zld-radius-lg); overflow: hidden; background: var(--zld-color-bg-canvas); display: grid; }
+    .frame .z-shell { min-height: 0; height: 100%; }
+    .frame .z-shell__rail { position: static; height: 100%; }
+    .frame .z-shell__main { overflow: auto; }
+    @media (max-width: 63.99rem) { .frame .z-shell[data-rail-open] .z-shell__rail { display: flex; position: fixed; top: 0; bottom: 0; left: 0; z-index: calc(var(--zld-depth-modal) + 1); box-shadow: var(--zld-elevation-3); } .frame .scrim { position: fixed; inset: 0; z-index: var(--zld-depth-modal); background: var(--zld-color-bg-scrim); } }
+    .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--zld-space-16); }
+    @media (max-width: 47.99rem) { .metrics { grid-template-columns: 1fr; } }
+    .metric { display: flex; flex-direction: column; gap: var(--zld-space-4); }
+    .metric p { color: var(--zld-color-text-muted); font-size: var(--zld-text-body-sm-font-size); }
+    .list-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--zld-space-12); align-items: center; padding: var(--zld-space-8) 0; border-bottom: 1px solid var(--zld-color-border-subtle); font-size: var(--zld-text-body-sm-font-size); }
+    .list-row:last-child { border-bottom: 0; }
+  </style>
+</head>
+<body class="doc">
+  <header class="doc__top">
+    <a class="doc__brand" href="index.html"><span data-glyph="24"></span>Zoldoria <small>Design</small></a>
+    <button class="z-btn z-btn--quiet z-btn--icon z-btn--sm doc__toggle" data-nav-toggle data-icon="menu" aria-expanded="false" aria-controls="docs-nav" aria-label="Menu"></button>
+    <button class="z-btn z-btn--quiet z-btn--icon z-btn--sm doc__theme" data-theme-toggle></button>
+  </header>
+  <nav class="doc__nav" id="docs-nav" aria-label="Design system sections" data-docs-nav></nav>
+  <main class="doc__main">
+    <div class="doc__content">
+      <section class="sec__head">
+        <h1>Application shell</h1>
+        <p>A representative ecosystem shell: the canopy rail with a product switcher, a top bar with breadcrumb, theme and account, and a working area the product owns. Resize the window to see the rail collapse and become a drawer.</p>
+      </section>
+      <div class="frame">
+        <div class="z-shell" id="shell">
+          <aside class="z-shell__rail z-rail" aria-label="Ecosystem navigation">
+            <a class="z-rail__brand" href="#"><span data-glyph="28"></span><strong style="font-family:var(--zld-font-family-display);font-size:var(--zld-text-body-md-font-size)">Zoldoria</strong></a>
+            <span class="z-rail__section">Products</span>
+            <a class="z-rail__item" href="#" aria-current="page"><span data-icon="image"></span>Image Tools</a>
+            <a class="z-rail__item" href="#" aria-disabled="true" title="Planned"><span data-icon="folder"></span>Libraries</a>
+            <span class="z-rail__section">Workspace</span>
+            <a class="z-rail__item" href="#"><span data-icon="clock"></span>Recent</a>
+            <a class="z-rail__item" href="#"><span data-icon="settings"></span>Settings</a>
+            <span style="flex:1"></span>
+            <div class="z-inline" style="padding:var(--zld-space-8);color:var(--zld-color-text-on-rail-muted);font-size:var(--zld-text-caption-font-size)"><span data-glyph="16"></span>v0.1 · On-device</div>
+          </aside>
+          <div class="z-shell__main">
+            <header class="z-topbar">
+              <button class="z-btn z-btn--quiet z-btn--icon z-btn--sm" id="rail-toggle" aria-label="Open navigation" aria-expanded="false" style="display:none"><span data-icon="menu"></span></button>
+              <nav class="z-breadcrumb" aria-label="Breadcrumb"><a href="#">Zoldoria</a><span data-icon="chevron-right"></span><a href="#">Image Tools</a><span data-icon="chevron-right"></span><span aria-current="page">Overview</span></nav>
+              <span style="flex:1"></span>
+              <span class="z-inline z-stack--compact" style="gap:.375rem"><span class="z-dot z-dot--success"></span><span class="z-text-caption z-topbar__optional" style="color:var(--zld-color-text-muted)">Ready</span></span>
+              <button class="z-btn z-btn--quiet z-btn--icon z-btn--sm" data-theme-toggle></button>
+              <button class="z-btn z-btn--quiet z-btn--icon z-btn--sm" aria-label="Help" data-icon="help"></button>
+              <div style="position:relative">
+                <button class="z-btn z-btn--quiet z-btn--sm" data-menu="#account-menu" aria-haspopup="menu" aria-expanded="false" style="padding-inline:var(--zld-space-4)"><span class="z-avatar" style="width:1.75rem;height:1.75rem;font-size:.6875rem">SA</span><span data-icon="chevron-down" style="display:inline-flex"></span></button>
+                <div class="z-popover z-menu" id="account-menu" role="menu" hidden style="right:0;top:calc(100% + 4px);min-width:12rem">
+                  <div style="padding:var(--zld-space-6) var(--zld-space-8)"><p class="z-text-title" style="font-size:var(--zld-text-body-sm-font-size)">Sara Ahmadi</p><p class="z-text-caption">sara@example.com</p></div>
+                  <hr class="z-divider">
+                  <button role="menuitem">Account settings</button><button role="menuitem">Keyboard shortcuts</button><button role="menuitem">Sign out</button>
+                </div>
+              </div>
+            </header>
+            <div class="z-shell__content">
+              <div class="z-stack">
+                <div class="z-inline" style="justify-content:space-between"><div><h2>Good afternoon, Sara</h2><p class="z-text-body-sm z-muted">Your last batch finished in 14 seconds.</p></div><a class="z-btn z-btn--primary" href="image-tools.html">New batch</a></div>
+                <div class="metrics">
+                  <div class="z-card metric"><span class="z-text-caption">Files processed this week</span><span class="z-text-metric">128</span><p>Across 11 batches</p></div>
+                  <div class="z-card metric"><span class="z-text-caption">Space saved</span><span class="z-text-metric">312 MB</span><p>Average 71% per file</p></div>
+                  <div class="z-card metric"><span class="z-text-caption">Most used preset</span><span class="z-text-metric" style="font-size:var(--zld-text-heading-3-font-size)">Full HD</span><p>1920 × 1080, WebP 82%</p></div>
+                </div>
+                <div class="z-card" style="padding:0">
+                  <div class="z-card__header" style="padding:var(--zld-space-16) var(--zld-space-24) 0"><h3 class="z-text-title">Recent batches</h3><button class="z-btn z-btn--quiet z-btn--sm">View all</button></div>
+                  <div style="padding:0 var(--zld-space-24) var(--zld-space-8)">
+                    <div class="list-row"><span><strong>Spring campaign</strong><br><span class="z-muted z-num">12 files · 18.4 MB → 7.1 MB</span></span><span class="z-badge z-badge--success"><span class="z-dot"></span>Completed</span></div>
+                    <div class="list-row"><span><strong>Product thumbnails</strong><br><span class="z-muted z-num">48 files · 96.0 MB → 11.3 MB</span></span><span class="z-badge z-badge--success"><span class="z-dot"></span>Completed</span></div>
+                    <div class="list-row"><span><strong>Blog headers</strong><br><span class="z-muted z-num">6 files · 2 skipped as unsupported</span></span><span class="z-badge z-badge--warning"><span class="z-dot"></span>Needs attention</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <footer class="z-shell__footer"><span>Zoldoria Image Tools · files are processed on your device and never uploaded</span><span>Privacy · Terms · Status</span></footer>
+          </div>
+        </div>
+      </div>
+      <section class="sec" id="rules">
+        <div class="sec__head"><h2>What stays, what changes</h2><p>The shell is a contract: the mark, the rail color, the lantern marker, the theme switch and the typography are identical in every product. The working area, the navigation items and whether an account exists are the product's decision.</p></div>
+        <div class="z-table-wrap"><table class="type-table"><tbody>
+          <tr><td><code>layout.rail.width</code></td><td>256px expanded, 72px collapsed</td><td>Collapsible from lg; drawer below lg</td></tr>
+          <tr><td><code>layout.topbar.height</code></td><td>56px</td><td>Holds breadcrumb, status, theme, help, account</td></tr>
+          <tr><td><code>bg.rail</code> / <code>text.on.rail</code></td><td>teal.950 in both themes</td><td>The one surface that does not change between day and night</td></tr>
+          <tr><td>Lantern marker</td><td>6px gold dot with glow at the inline-start of the active item</td><td>Also used for the primary button at night</td></tr>
+          <tr><td>Theme switch</td><td>Icon button, label announces the target theme, choice persisted</td><td>Position: end of the top bar</td></tr>
+        </tbody></table></div>
+      </section>
+    </div>
+  </main>
+  <script src="assets/showcase.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const shell = document.getElementById('shell'); const toggle = document.getElementById('rail-toggle');
+      const mq = matchMedia('(max-width: 63.99rem)');
+      const sync = () => { toggle.style.display = mq.matches ? '' : 'none'; if (!mq.matches) shell.removeAttribute('data-rail-open'); };
+      mq.addEventListener('change', sync); sync();
+      let scrim;
+      const close = () => { shell.removeAttribute('data-rail-open'); toggle.setAttribute('aria-expanded', 'false'); scrim?.remove(); toggle.focus(); };
+      toggle.addEventListener('click', () => {
+        shell.setAttribute('data-rail-open', ''); toggle.setAttribute('aria-expanded', 'true');
+        scrim = document.createElement('div'); scrim.className = 'scrim'; scrim.addEventListener('click', close); shell.prepend(scrim);
+        shell.querySelector('.z-rail__item').focus();
+      });
+      document.addEventListener('keydown', (e) => e.key === 'Escape' && shell.hasAttribute('data-rail-open') && close());
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+{
+  "$description": "Theme-independent semantic tokens: text roles, layout rhythm, control sizing, motion roles, and stacking order.",
+  "text": {
+    "display": {
+      "font-family": {"$value": "{font.family.display}", "$type": "fontFamily"},
+      "font-weight": {"$value": "{font.weight.bold}", "$type": "fontWeight"},
+      "font-size": {"$value": "{font.size.6xl}", "$type": "dimension"},
+      "line-height": {"$value": "{font.line-height.tight}", "$type": "number"},
+      "letter-spacing": {"$value": "{font.tracking.tight}", "$type": "dimension"}
+    },
+    "heading": {
+      "1": {
+        "font-family": {"$value": "{font.family.display}", "$type": "fontFamily"},
+        "font-weight": {"$value": "{font.weight.semibold}", "$type": "fontWeight"},
+        "font-size": {"$value": "{font.size.3xl}", "$type": "dimension"},
+        "line-height": {"$value": "{font.line-height.tight}", "$type": "number"},
+        "letter-spacing": {"$value": "{font.tracking.tight}", "$type": "dimension"}
+      },
+      "2": {
+        "font-family": {"$value": "{font.family.display}", "$type": "fontFamily"},
+        "font-weight": {"$value": "{font.weight.semibold}", "$type": "fontWeight"},
+        "font-size": {"$value": "{font.size.2xl}", "$type": "dimension"},
+        "line-height": {"$value": "{font.line-height.snug}", "$type": "number"},
+        "letter-spacing": {"$value": "{font.tracking.snug}", "$type": "dimension"}
+      },
+      "3": {
+        "font-family": {"$value": "{font.family.sans}", "$type": "fontFamily"},
+        "font-weight": {"$value": "{font.weight.semibold}", "$type": "fontWeight"},
+        "font-size": {"$value": "{font.size.xl}", "$type": "dimension"},
+        "line-height": {"$value": "{font.line-height.snug}", "$type": "number"},
+        "letter-spacing": {"$value": "{font.tracking.snug}", "$type": "dimension"}
+      },
+      "4": {
+        "font-family": {"$value": "{font.family.sans}", "$type": "fontFamily"},
+        "font-weight": {"$value": "{font.weight.semibold}", "$type": "fontWeight"},
+        "font-size": {"$value": "{font.size.lg}", "$type": "dimension"},
+        "line-height": {"$value": "{font.line-height.normal}", "$type": "number"},
+        "letter-spacing": {"$value": "{font.tracking.normal}", "$type": "dimension"}
+      }
+    },
+    "title": {
+      "font-family": {"$value": "{font.family.sans}", "$type": "fontFamily"},
+      "font-weight": {"$value": "{font.weight.semibold}", "$type": "fontWeight"},
+      "font-size": {"$value": "{font.size.md}", "$type": "dimension"},
+      "line-height": {"$value": "{font.line-height.normal}", "$type": "number"},
+      "letter-spacing": {"$value": "{font.tracking.normal}", "$type": "dimension"}
+    },
+    "body": {
+      "lg": {
+        "font-family": {"$value": "{font.family.sans}", "$type": "fontFamily"},
+        "font-weight": {"$value": "{font.weight.regular}", "$type": "fontWeight"},
+        "font-size": {"$value": "{font.size.lg}", "$type": "dimension"},
+        "line-height": {"$value": "{font.line-height.relaxed}", "$type": "number"}
+      },
+      "md": {
+        "font-family": {"$value": "{font.family.sans}", "$type": "fontFamily"},
+        "font-weight": {"$value": "{font.weight.regular}", "$type": "fontWeight"},
+        "font-size": {"$value": "{font.size.md}", "$type": "dimension"},
+        "line-height": {"$value": "{font.line-height.relaxed}", "$type": "number"}
+      },
+      "sm": {
+        "font-family": {"$value": "{font.family.sans}", "$type": "fontFamily"},
+        "font-weight": {"$value": "{font.weight.regular}", "$type": "fontWeight"},
+        "font-size": {"$value": "{font.size.sm}", "$type": "dimension"},
+        "line-height": {"$value": "{font.line-height.normal}", "$type": "number"}
+      }
+    },
+    "label": {
+      "font-family": {"$value": "{font.family.sans}", "$type": "fontFamily"},
+      "font-weight": {"$value": "{font.weight.medium}", "$type": "fontWeight"},
+      "font-size": {"$value": "{font.size.sm}", "$type": "dimension"},
+      "line-height": {"$value": "{font.line-height.normal}", "$type": "number"}
+    },
+    "caption": {
+      "font-family": {"$value": "{font.family.sans}", "$type": "fontFamily"},
+      "font-weight": {"$value": "{font.weight.regular}", "$type": "fontWeight"},
+      "font-size": {"$value": "{font.size.xs}", "$type": "dimension"},
+      "line-height": {"$value": "{font.line-height.normal}", "$type": "number"}
+    },
+    "metric": {
+      "font-family": {"$value": "{font.family.display}", "$type": "fontFamily"},
+      "font-weight": {"$value": "{font.weight.semibold}", "$type": "fontWeight"},
+      "font-size": {"$value": "{font.size.3xl}", "$type": "dimension"},
+      "line-height": {"$value": "{font.line-height.tight}", "$type": "number"},
+      "letter-spacing": {"$value": "{font.tracking.snug}", "$type": "dimension"}
+    },
+    "code": {
+      "font-family": {"$value": "{font.family.mono}", "$type": "fontFamily"},
+      "font-weight": {"$value": "{font.weight.regular}", "$type": "fontWeight"},
+      "font-size": {"$value": "{font.size.sm}", "$type": "dimension"},
+      "line-height": {"$value": "{font.line-height.normal}", "$type": "number"}
+    }
+  },
+  "layout": {
+    "$type": "dimension",
+    "page": {
+      "gutter": {
+        "mobile": {"$value": "{gutter.mobile}"},
+        "tablet": {"$value": "{gutter.tablet}"},
+        "desktop": {"$value": "{gutter.desktop}"}
+      },
+      "section": {"$value": "{space.64}", "$description": "Vertical rhythm between page sections on mobile; use space.24 from lg."}
+    },
+    "card": {
+      "padding": {
+        "default": {"$value": "{space.24}"},
+        "mobile": {"$value": "{space.16}"}
+      },
+      "gap": {"$value": "{space.16}"}
+    },
+    "stack": {
+      "gap": {
+        "default": {"$value": "{space.16}"},
+        "compact": {"$value": "{space.8}"}
+      }
+    },
+    "grid": {
+      "columns": {"$value": 12, "$type": "number"},
+      "gap": {"$value": "{space.24}"}
+    },
+    "rail": {
+      "width": {
+        "expanded": {"$value": "16rem", "$description": "256px expanded navigation rail."},
+        "collapsed": {"$value": "4.5rem", "$description": "72px icon-only rail."}
+      }
+    },
+    "topbar": {
+      "height": {"$value": "3.5rem"}
+    }
+  },
+  "control": {
+    "$type": "dimension",
+    "height": {
+      "xs": {"$value": "{size.control.xs}"},
+      "sm": {"$value": "{size.control.sm}"},
+      "md": {"$value": "{size.control.md}"},
+      "lg": {"$value": "{size.control.lg}"}
+    },
+    "padding": {
+      "x": {
+        "sm": {"$value": "{space.12}"},
+        "md": {"$value": "{space.16}"},
+        "lg": {"$value": "{space.20}"}
+      },
+      "y": {
+        "sm": {"$value": "{space.6}"},
+        "md": {"$value": "{space.8}"},
+        "lg": {"$value": "{space.10}"}
+      }
+    },
+    "gap": {"$value": "{space.8}"},
+    "radius": {"$value": "{radius.md}"},
+    "icon": {"$value": "{size.icon.md}"}
+  },
+  "motion": {
+    "duration": {
+      "feedback": {"$value": "{duration.instant}", "$type": "duration"},
+      "fast": {"$value": "{duration.fast}", "$type": "duration"},
+      "base": {"$value": "{duration.base}", "$type": "duration"},
+      "slow": {"$value": "{duration.slow}", "$type": "duration"}
+    },
+    "ease": {
+      "standard": {"$value": "{ease.standard}", "$type": "cubicBezier"},
+      "exit": {"$value": "{ease.exit}", "$type": "cubicBezier"}
+    }
+  },
+  "depth": {
+    "$type": "number",
+    "base": {"$value": 0},
+    "sticky": {"$value": 20},
+    "rail": {"$value": 30},
+    "dropdown": {"$value": 40},
+    "overlay": {"$value": 50},
+    "modal": {"$value": 60},
+    "toast": {"$value": 70},
+    "tooltip": {"$value": 80}
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "$description": "Zoldoria primitive dimensions. Spacing follows a 4px grid and is named by pixel size.",
+  "space": {
+    "$description": "Spacing scale named by pixel size (space.8 = 8px). 4px grid; 2px steps for hairline adjustments.",
+    "$type": "dimension",
+    "1": {"$value": "1px"},
+    "2": {"$value": "0.125rem"},
+    "4": {"$value": "0.25rem"},
+    "6": {"$value": "0.375rem"},
+    "8": {"$value": "0.5rem"},
+    "10": {"$value": "0.625rem"},
+    "12": {"$value": "0.75rem"},
+    "16": {"$value": "1rem"},
+    "20": {"$value": "1.25rem"},
+    "24": {"$value": "1.5rem"},
+    "28": {"$value": "1.75rem"},
+    "32": {"$value": "2rem"},
+    "40": {"$value": "2.5rem"},
+    "48": {"$value": "3rem"},
+    "56": {"$value": "3.5rem"},
+    "64": {"$value": "4rem"},
+    "80": {"$value": "5rem"},
+    "96": {"$value": "6rem"}
+  },
+  "size": {
+    "$type": "dimension",
+    "control": {
+      "xs": {"$value": "1.75rem", "$description": "28px dense tables and compact toolbars only."},
+      "sm": {"$value": "2rem", "$description": "32px secondary controls."},
+      "md": {"$value": "2.5rem", "$description": "40px default control height."},
+      "lg": {"$value": "3rem", "$description": "48px primary actions and touch-first layouts."}
+    },
+    "icon": {
+      "sm": {"$value": "1rem"},
+      "md": {"$value": "1.25rem"},
+      "lg": {"$value": "1.5rem"}
+    },
+    "avatar": {
+      "sm": {"$value": "1.5rem"},
+      "md": {"$value": "2rem"},
+      "lg": {"$value": "2.5rem"}
+    },
+    "target": {
+      "minimum": {"$value": "1.5rem", "$description": "WCAG 2.2 minimum target size (24px, success criterion 2.5.8)."},
+      "touch": {"$value": "2.75rem", "$description": "Touch target on coarse-pointer layouts (44px)."}
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "none": {"$value": "0rem"},
+    "xs": {"$value": "0.25rem"},
+    "sm": {"$value": "0.375rem"},
+    "md": {"$value": "0.5rem"},
+    "lg": {"$value": "0.75rem"},
+    "xl": {"$value": "1rem"},
+    "2xl": {"$value": "1.5rem"},
+    "full": {"$value": "999rem"}
+  },
+  "border": {
+    "$type": "dimension",
+    "hairline": {"$value": "1px"},
+    "thick": {"$value": "2px"},
+    "heavy": {"$value": "4px"}
+  },
+  "breakpoint": {
+    "$type": "dimension",
+    "sm": {"$value": "40rem", "$description": "640px phone landscape / small tablet."},
+    "md": {"$value": "48rem", "$description": "768px tablet."},
+    "lg": {"$value": "64rem", "$description": "1024px small laptop: navigation rail becomes visible."},
+    "xl": {"$value": "80rem", "$description": "1280px desktop."},
+    "2xl": {"$value": "96rem", "$description": "1536px wide desktop."}
+  },
+  "container": {
+    "$type": "dimension",
+    "prose": {"$value": "42rem", "$description": "65–70 character reading measure."},
+    "content": {"$value": "75rem", "$description": "1200px default application and documentation width."},
+    "wide": {"$value": "90rem", "$description": "1440px dashboards and data-dense layouts."}
+  },
+  "gutter": {
+    "$type": "dimension",
+    "mobile": {"$value": "1rem"},
+    "tablet": {"$value": "1.5rem"},
+    "desktop": {"$value": "2rem"}
+  }
+}

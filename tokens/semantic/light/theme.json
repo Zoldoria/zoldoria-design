@@ -1,0 +1,136 @@
+{
+  "$description": "Light theme (Day): mist morning. Semantic color roles resolved for light surfaces.",
+  "color": {
+    "$type": "color",
+    "bg": {
+      "canvas": {"$value": "{color.ink.50}", "$description": "Page background behind all surfaces."},
+      "surface": {"$value": "{color.ink.0}", "$description": "Cards, panels, table rows."},
+      "raised": {"$value": "{color.ink.0}", "$description": "Cards lifted with elevation.1."},
+      "sunken": {"$value": "{color.ink.100}", "$description": "Wells, code blocks, table headers, input groups."},
+      "overlay": {"$value": "{color.ink.0}", "$description": "Dialogs, popovers, menus."},
+      "rail": {"$value": "{color.teal.950}", "$description": "Navigation rail: the night canopy, constant across themes."},
+      "topbar": {"$value": "{color.ink.0}"},
+      "hover": {"$value": "{color.ink.100}"},
+      "active": {"$value": "{color.ink.200}"},
+      "selected": {"$value": "{color.teal.100}", "$description": "Selected list rows, active tabs, chosen chips."},
+      "selection": {"$value": "{color.teal.200}", "$description": "Browser text selection."},
+      "scrim": {"$value": "#0b14188f"}
+    },
+    "text": {
+      "default": {"$value": "{color.ink.900}"},
+      "muted": {"$value": "{color.ink.600}"},
+      "subtle": {"$value": "{color.ink.500}", "$description": "Captions and placeholders; lowest permitted text contrast (AA)."},
+      "disabled": {"$value": "{color.ink.400}"},
+      "inverse": {"$value": "{color.ink.0}", "$description": "Text on teal or red fills."},
+      "on": {
+        "rail": {
+          "default": {"$value": "{color.teal.50}"},
+          "muted": {"$value": "{color.teal.200}"}
+        },
+        "accent": {"$value": "{color.ink.950}", "$description": "Text on lantern gold fills."}
+      },
+      "link": {
+        "default": {"$value": "{color.teal.700}"},
+        "hover": {"$value": "{color.teal.800}"}
+      },
+      "brand": {"$value": "{color.teal.700}", "$description": "Brand-tinted text such as product names and active states."}
+    },
+    "border": {
+      "subtle": {"$value": "{color.ink.100}", "$description": "Dividers inside a surface."},
+      "default": {"$value": "{color.ink.200}", "$description": "Card and panel outlines."},
+      "strong": {"$value": "{color.ink.500}", "$description": "Input outlines and control boundaries; meets 3:1 non-text contrast."},
+      "focus": {"$value": "{color.teal.600}"},
+      "on": {
+        "rail": {"$value": "#ffffff1f"}
+      }
+    },
+    "action": {
+      "primary": {
+        "bg": {"$value": "{color.teal.700}"},
+        "hover": {"$value": "{color.teal.800}"},
+        "active": {"$value": "{color.teal.900}"},
+        "text": {"$value": "{color.ink.0}"},
+        "border": {"$value": "{color.teal.700}"}
+      },
+      "secondary": {
+        "bg": {"$value": "{color.ink.0}"},
+        "hover": {"$value": "{color.ink.50}"},
+        "active": {"$value": "{color.ink.100}"},
+        "text": {"$value": "{color.ink.900}"},
+        "border": {"$value": "{color.ink.500}"}
+      },
+      "quiet": {
+        "bg": {"$value": "#00000000"},
+        "hover": {"$value": "{color.ink.100}"},
+        "active": {"$value": "{color.ink.200}"},
+        "text": {"$value": "{color.ink.900}"}
+      },
+      "danger": {
+        "bg": {"$value": "{color.red.600}"},
+        "hover": {"$value": "{color.red.700}"},
+        "active": {"$value": "{color.red.800}"},
+        "text": {"$value": "{color.ink.0}"},
+        "border": {"$value": "{color.red.600}"}
+      },
+      "disabled": {
+        "bg": {"$value": "{color.ink.50}"},
+        "text": {"$value": "{color.ink.400}"},
+        "border": {"$value": "{color.ink.200}"}
+      }
+    },
+    "accent": {
+      "bg": {"$value": "{color.gold.400}", "$description": "Lantern gold fills: highlights, progress, selected markers."},
+      "hover": {"$value": "{color.gold.300}"},
+      "text": {"$value": "{color.gold.800}", "$description": "Gold text on light surfaces; AA compliant."},
+      "soft": {"$value": "{color.gold.100}", "$description": "Tinted highlight background."},
+      "border": {"$value": "{color.gold.700}"}
+    },
+    "feedback": {
+      "success": {
+        "text": {"$value": "{color.green.700}"},
+        "bg": {"$value": "{color.green.50}"},
+        "border": {"$value": "{color.green.200}"}
+      },
+      "warning": {
+        "text": {"$value": "{color.amber.800}"},
+        "bg": {"$value": "{color.amber.50}"},
+        "border": {"$value": "{color.amber.200}"}
+      },
+      "danger": {
+        "text": {"$value": "{color.red.700}"},
+        "bg": {"$value": "{color.red.50}"},
+        "border": {"$value": "{color.red.200}"}
+      },
+      "info": {
+        "text": {"$value": "{color.slate.700}"},
+        "bg": {"$value": "{color.slate.50}"},
+        "border": {"$value": "{color.slate.200}"}
+      }
+    },
+    "focus": {
+      "ring": {"$value": "{color.teal.600}"},
+      "halo": {"$value": "{color.gold.400}", "$description": "Lantern glow color used by the signature highlight."}
+    },
+    "media": {
+      "canvas": {
+        "default": {"$value": "{color.ink.100}"},
+        "alt": {"$value": "{color.ink.200}"}
+      }
+    },
+    "chart": {
+      "1": {"$value": "{color.teal.500}"},
+      "2": {"$value": "{color.gold.700}"},
+      "3": {"$value": "{color.green.500}"},
+      "4": {"$value": "{color.slate.500}"},
+      "5": {"$value": "{color.red.500}"}
+    }
+  },
+  "elevation": {
+    "$type": "shadow",
+    "1": {"$value": [{"color": "#0b14180f", "offsetX": "0px", "offsetY": "1px", "blur": "2px", "spread": "0px"}, {"color": "#0b14180a", "offsetX": "0px", "offsetY": "1px", "blur": "1px", "spread": "0px"}], "$description": "Raised cards and hovered list items."},
+    "2": {"$value": [{"color": "#0b14181a", "offsetX": "0px", "offsetY": "4px", "blur": "12px", "spread": "0px"}, {"color": "#0b14140f", "offsetX": "0px", "offsetY": "2px", "blur": "4px", "spread": "0px"}], "$description": "Menus, popovers, autocomplete."},
+    "3": {"$value": [{"color": "#0b141833", "offsetX": "0px", "offsetY": "24px", "blur": "48px", "spread": "0px"}, {"color": "#0b14181a", "offsetX": "0px", "offsetY": "8px", "blur": "16px", "spread": "0px"}], "$description": "Dialogs and drawers."},
+    "4": {"$value": [{"color": "#0b141838", "offsetX": "0px", "offsetY": "12px", "blur": "32px", "spread": "0px"}], "$description": "Toasts, above dialogs."},
+    "lantern": {"$value": [{"color": "#e0b13a59", "offsetX": "0px", "offsetY": "2px", "blur": "10px", "spread": "0px"}], "$description": "The signature glow: the lantern highlight on the active or primary element."}
+  }
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zoldoria Design</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/showcase.css">
+  <link rel="stylesheet" href="assets/pages.css">
+  <script>try{var t=localStorage.getItem('zld-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}</script>
+</head>
+<body class="doc">
+  <header class="doc__top">
+    <a class="doc__brand" href="index.html"><span data-glyph="24"></span>Zoldoria <small>Design</small></a>
+    <button class="z-btn z-btn--quiet z-btn--icon z-btn--sm doc__toggle" data-nav-toggle data-icon="menu" aria-expanded="false" aria-controls="docs-nav" aria-label="Menu"></button>
+    <button class="z-btn z-btn--quiet z-btn--icon z-btn--sm doc__theme" data-theme-toggle></button>
+  </header>
+  <nav class="doc__nav" id="docs-nav" aria-label="Design system sections" data-docs-nav></nav>
+  <main class="doc__main">
+    <div class="doc__content">
+      <section class="hero">
+        <div class="z-stack" style="gap:var(--zld-space-16)">
+          <span class="z-badge z-badge--accent">Design system · v0.1</span>
+          <h1 class="z-text-display" style="font-size:clamp(2.5rem, 6vw, 3.75rem)">Calm tools for a moonlit ecosystem</h1>
+          <p class="z-text-body-lg z-muted" style="max-width:46ch">Zoldoria is a family of focused products that share one visual language: canopy teal, lantern gold, the mist of morning and the depth of night. This showcase is the living reference for that language.</p>
+          <div class="z-inline">
+            <a class="z-btn z-btn--primary z-btn--lg" href="foundations.html">Start with foundations</a>
+            <a class="z-btn z-btn--secondary z-btn--lg" href="image-tools.html">Open the Image Tools demo</a>
+          </div>
+        </div>
+        <div class="hero__emblem" aria-hidden="true"><span data-glyph="220" style="display:contents"></span></div>
+      </section>
+
+      <section class="sec" id="principles">
+        <div class="sec__head"><h2>Principles</h2><p>Six commitments that decide every token, component and pattern in the system.</p></div>
+        <div class="z-grid">
+          <article class="z-card span-6"><h3 class="z-text-title">The task is the interface</h3><p class="z-text-body-sm z-muted">Open a Zoldoria product and the next step is obvious. Chrome recedes; the working area leads. Every screen answers "what can I do here?" before it says anything about the brand.</p></article>
+          <article class="z-card span-6"><h3 class="z-text-title">Light is for acting</h3><p class="z-text-body-sm z-muted">The lantern is the one glow on the page and it marks the place to act: the primary button, the active destination, the selected moment. Everything else stays quiet.</p></article>
+          <article class="z-card span-6"><h3 class="z-text-title">Two themes, one world</h3><p class="z-text-body-sm z-muted">Day and night are equal citizens, not an inversion. Colors are chosen per theme so contrast holds in both, and the signature adapts: teal by day, gold by night.</p></article>
+          <article class="z-card span-6"><h3 class="z-text-title">Nothing leaves the device</h3><p class="z-text-body-sm z-muted">Privacy is designed, not stated. Processing happens in the browser, files are never retained, and the interface says so where it matters instead of hiding it in a policy.</p></article>
+          <article class="z-card span-6"><h3 class="z-text-title">Accessible by construction</h3><p class="z-text-body-sm z-muted">Every color pairing is tested against WCAG 2.2 AA, controls keep keyboard and screen-reader behavior, and motion respects reduced-motion preferences. Nothing ships that fails.</p></article>
+          <article class="z-card span-6"><h3 class="z-text-title">Shared foundation, distinct products</h3><p class="z-text-body-sm z-muted">Tokens, typography, motion and components are shared. Layouts and workflows belong to each product, so a future tool can be nothing like Image Tools and still be unmistakably Zoldoria.</p></article>
+        </div>
+      </section>
+
+      <section class="sec" id="palette">
+        <div class="sec__head"><h2>The palette at a glance</h2><p>Every hue comes from the emblem: the night sky, the canopy, the glowing door and the brass ring.</p></div>
+        <div class="z-stack">
+          <div class="ramp" data-ramp="teal" aria-label="Canopy teal scale"></div>
+          <div class="ramp" data-ramp="green" aria-label="Foliage green scale"></div>
+          <div class="ramp" data-ramp="gold" aria-label="Lantern gold scale"></div>
+          <div class="ramp" data-ramp="ink" aria-label="Ink neutral scale"></div>
+        </div>
+        <a class="z-text-body-sm" href="foundations.html#color">See scales, semantic roles and contrast</a>
+      </section>
+
+      <section class="sec" id="inside">
+        <div class="sec__head"><h2>What is inside</h2><p>Specifications, source tokens, generated assets and a runnable showcase, kept deliberately separate.</p></div>
+        <div class="idx">
+          <a href="foundations.html"><strong>Foundations</strong><span>Color, typography, spacing, layout, elevation, motion, icons</span></a>
+          <a href="components-actions.html"><strong>Components</strong><span>Actions, forms, overlays, feedback, navigation, data, files and media</span></a>
+          <a href="patterns.html"><strong>Patterns</strong><span>Application shells, forms, feedback, the batch workflow, theming</span></a>
+          <a href="shell.html"><strong>Application shell</strong><span>A representative ecosystem shell with product switching</span></a>
+          <a href="image-tools.html"><strong>Image Tools demo</strong><span>The first product's core flow, built from the system</span></a>
+        </div>
+      </section>
+
+      <section class="sec" id="run">
+        <div class="sec__head"><h2>Running the showcase</h2><p>Static files, no framework. Fonts and tokens are copied from npm packages and the token build.</p></div>
+        <div class="pattern"><pre>pnpm install     # installs tokens tooling and the OFL fonts
+pnpm build       # builds dist/ and copies tokens + fonts into showcase/assets
+pnpm serve       # http://127.0.0.1:4173/</pre></div>
+      </section>
+      <p class="z-text-caption">Part of the Zoldoria ecosystem. Specifications live in this repository; product implementation lives in zoldoria-platform.</p>
+    </div>
+  </main>
+  <script src="assets/showcase.js"></script>
+  <script src="assets/foundations.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+{
+  "$description": "Zoldoria primitive color scales. Raw palette values only; never reference these directly from product UI. Semantic tokens (tokens/semantic) map roles onto these scales.",
+  "color": {
+    "$type": "color",
+    "ink": {
+      "$description": "Cool blue-green tinted neutrals. Light steps are mist, dark steps are midnight (the emblem's field).",
+      "0": {"$value": "#ffffff"},
+      "50": {"$value": "#f3f6f6"},
+      "100": {"$value": "#e9efee"},
+      "200": {"$value": "#d3dcdb"},
+      "300": {"$value": "#b4c1c1"},
+      "400": {"$value": "#7c8f91"},
+      "500": {"$value": "#57696c"},
+      "600": {"$value": "#4b5e61"},
+      "700": {"$value": "#415356"},
+      "800": {"$value": "#2c3b3e"},
+      "900": {"$value": "#152327"},
+      "950": {"$value": "#0b1418"},
+      "975": {"$value": "#070d10"}
+    },
+    "teal": {
+      "$description": "Canopy teal. The emblem's night sky and misty forest; the primary brand hue.",
+      "50": {"$value": "#eef7f8"},
+      "100": {"$value": "#d6ecef"},
+      "200": {"$value": "#b0dce3"},
+      "300": {"$value": "#7cc3cd"},
+      "400": {"$value": "#45a5b2"},
+      "500": {"$value": "#238796"},
+      "600": {"$value": "#1a6d7b"},
+      "700": {"$value": "#155863"},
+      "800": {"$value": "#12464f"},
+      "900": {"$value": "#0f3a42"},
+      "950": {"$value": "#0b2a31"}
+    },
+    "green": {
+      "$description": "Foliage green. The tree canopy; used for success states and secondary accents.",
+      "50": {"$value": "#eef7ec"},
+      "100": {"$value": "#d9eed5"},
+      "200": {"$value": "#b5dda9"},
+      "300": {"$value": "#8cc87c"},
+      "400": {"$value": "#63ad55"},
+      "500": {"$value": "#44933f"},
+      "600": {"$value": "#357a33"},
+      "700": {"$value": "#2b632b"},
+      "800": {"$value": "#244f26"},
+      "900": {"$value": "#1f4122"},
+      "950": {"$value": "#0f2812"}
+    },
+    "gold": {
+      "$description": "Lantern gold. The glowing door and the emblem ring; the accent and the signature color.",
+      "50": {"$value": "#fdf8e7"},
+      "100": {"$value": "#f9edc2"},
+      "200": {"$value": "#f1da8f"},
+      "300": {"$value": "#e9c45c"},
+      "400": {"$value": "#e0b13a"},
+      "500": {"$value": "#d29e26"},
+      "600": {"$value": "#b8851c"},
+      "700": {"$value": "#96690f"},
+      "800": {"$value": "#7a530d"},
+      "900": {"$value": "#5e400b"}
+    },
+    "amber": {
+      "$description": "Warning amber. Warmer and more orange than lantern gold so the two never read as the same signal.",
+      "50": {"$value": "#fff7e6"},
+      "100": {"$value": "#ffebb8"},
+      "200": {"$value": "#f8d47c"},
+      "300": {"$value": "#efb642"},
+      "400": {"$value": "#e29c17"},
+      "500": {"$value": "#c2820a"},
+      "600": {"$value": "#a06a08"},
+      "700": {"$value": "#7f5309"},
+      "800": {"$value": "#65430c"},
+      "900": {"$value": "#503609"}
+    },
+    "red": {
+      "$description": "Error red. Earthy rather than neon; destructive actions and failures.",
+      "50": {"$value": "#fdf0ef"},
+      "100": {"$value": "#fbdcd9"},
+      "200": {"$value": "#f5b3ad"},
+      "300": {"$value": "#ea857d"},
+      "400": {"$value": "#dc5f57"},
+      "500": {"$value": "#c8433b"},
+      "600": {"$value": "#b1322c"},
+      "700": {"$value": "#922a26"},
+      "800": {"$value": "#772724"},
+      "900": {"$value": "#5f2421"}
+    },
+    "slate": {
+      "$description": "Castle slate. The emblem's castle silhouette; informational states and cool secondary data.",
+      "50": {"$value": "#f0f3fa"},
+      "100": {"$value": "#dfe6f4"},
+      "200": {"$value": "#c3d0e9"},
+      "300": {"$value": "#9cb0d8"},
+      "400": {"$value": "#738bc4"},
+      "500": {"$value": "#5569ad"},
+      "600": {"$value": "#445392"},
+      "700": {"$value": "#3a4579"},
+      "800": {"$value": "#333c64"},
+      "900": {"$value": "#2d344f"}
+    }
+  }
+}
